@@ -79,7 +79,10 @@ quit
 #onCoordChanged
 	set coords {MBCoords}
 	setblockid id {coords}
-	if id|=|706 tempblock 53 {coords} true
+	ifnot snowy jump #endofsnowy2
+		if id|=|706 tempblock 53 {coords} true
+	#endofsnowy2
+	if id|=|707 tempblock 53 {coords} true
 quit
 
 #setupsnow
