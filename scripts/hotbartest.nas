@@ -37,7 +37,7 @@ using no_runarg_underscore_conversion
 	set Hotbar[7] 0
 	set Hotbar[8] 0
 	call #Hotbar:sync
-	cmd holdsilent {PlayerHeldBlock} false
+	cmd holdsilent {Hotbar[{Hotbar.Slot}]} false
 	gui hotbar true
 	gui hand true
 quit
