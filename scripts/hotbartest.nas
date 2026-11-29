@@ -4,8 +4,11 @@ using no_runarg_underscore_conversion
 // lib test
 
 #Hotbar:onJoin
+	// calibrate and clear hotbar
+	gui hotbar false
+	gui hand false
 	if PlayerHeldBlock|>|8 jump #Hotbar:onJoin._skipInitialCali
-		cmd hold 9 true
+		cmd holdsilent 9 true
 		#Hotbar:onJoin._initialCaliLoop
 			delay 10
 		ifnot PlayerHeldBlock|=|9 jump #Hotbar:onJoin._initialCaliLoop
@@ -22,7 +25,7 @@ using no_runarg_underscore_conversion
 	#Hotbar:onJoin._calibrateLoop
 		delay 10
 	if PlayerHeldBlock|=|9 jump #Hotbar:onJoin._calibrateLoop
-	cmd hold {PlayerHeldBlock} false
+	cmd holdsilent {PlayerHeldBlock} false
 	set Hotbar.Slot {PlayerHeldBlock}
 	set Hotbar.Number Unknown
 	set Hotbar[0] 0
@@ -34,7 +37,10 @@ using no_runarg_underscore_conversion
 	set Hotbar[6] 0
 	set Hotbar[7] 0
 	set Hotbar[8] 0
-jump #Hotbar:sync
+	call #Hotbar:sync
+	gui hotbar true
+	gui hand true
+quit
 
 #Hotbar:onClientAction	
 	if label #Hotbar:on{clientaction.type} jump #Hotbar:on{clientaction.type}
