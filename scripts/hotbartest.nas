@@ -80,5 +80,7 @@ quit
 
 #onJoin
 	call #Hotbar:onJoin
+	msg onjoin complete
 	clientactionevent sync register #Hotbar:onClientAction
+	msg client event registered
 quit
