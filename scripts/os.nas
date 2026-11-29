@@ -60,7 +60,7 @@ quit
 
 #onJoin
 	call #setupsongs
-	call #sun
+	call #setupsnow
 	ifnot cef jump #endJoin
 	set volumeParameters 18 0.75
 	clickevent sync register #clickevent
@@ -72,7 +72,14 @@ quit
 	ifnot id|=|709 call #resumesong
 	else msg cef create -n m -sgqa bravelycowering.net/music/womp.mp3
 #endJoin
-	cmd m 0 0 3
+	// cmd m 0 0 3
+	coordchangedevent sync register #onCoordChanged
+quit
+
+#onCoordChanged
+	set coords {MBCoords}
+	setblockid id {coords}
+	if id|=|706 tempblock 53 {coords} true
 quit
 
 #setupsnow
