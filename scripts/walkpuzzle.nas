@@ -15,9 +15,10 @@ quit
 
 	call #settempblock|StandInID|{MBCoords}
 
-	setsplit MBCoords " "
-	setsub MBCoords[1] 1
-	call #settempblock|StandOnID|{MBCoords[0]} {MBCoords[1]} {MBCoords[2]}
+	set CurMBCoords {MBCoords}
+	setsplit CurMBCoords " "
+	setsub CurMBCoords[1] 1
+	call #settempblock|StandOnID|{CurMBCoords[0]} {CurMBCoords[1]} {CurMBCoords[2]}
 
 	call #settempblock|LastStandInID|{LastMBCoords}
 

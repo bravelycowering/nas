@@ -166,7 +166,7 @@ quit
 	msg - More new blocks: mycelium, sandstone, sandstone slab, clay, and bricks
 	msg - All progress now saves every 5 seconds
 #version
-msg &fVersion &abeta 5.0 &726Feb18-1
+msg &fVersion &abeta 5.0 &726Nov29-1
 quit
 
 #initSave
@@ -308,8 +308,9 @@ quit
 	set l_py_1 {PlayerY}
 	// localname l_mylowblock_1 
 	call {#getblock}|l_mylowblock_1|{PlayerX}|{l_py_1}|{PlayerZ}
-	setsplit PlayerCoordsDecimal " "
-	set l_pdy_1 {PlayerCoordsDecimal[1]}
+	set l_pcd_1 {PlayerCoordsDecimal}
+	setsplit l_pcd_1 " "
+	set l_pdy_1 {pcd[1]}
 	setadd l_pdy_1 1.625
 	setrounddown l_pdy_1
 	// localname l_myheadblock_1 

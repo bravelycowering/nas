@@ -308,8 +308,9 @@ function #tick
 	local py {PlayerY}
 	localname mylowblock
 	call {#getblock}|*mylowblock|{PlayerX}|{py}|{PlayerZ}
-	setsplit PlayerCoordsDecimal " "
-	local pdy {PlayerCoordsDecimal[1]}
+	local pcd  {PlayerCoordsDecimal}
+	setsplit *pcd " "
+	local pdy {pcd[1]}
 	setadd *pdy 1.625
 	setrounddown *pdy
 	localname myheadblock

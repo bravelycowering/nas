@@ -183,16 +183,18 @@ quit
 	if CheckingJump quit
 	set CheckingJump true
 	#checkjumploop
-		setsplit PlayerCoordsDecimal " "
+		set PCD {PlayerCoordsDecimal}
+		setsplit PCD " "
 		ifnot Alive jump #abortjumpcheck
-		ifnot PlayerCoordsDecimal[1]|=|3 jump #checkjumploop2
+		ifnot PCD[1]|=|3 jump #checkjumploop2
 		delay 100
 	jump #checkjumploop
 	#checkjumploop2
-		setsplit PlayerCoordsDecimal " "
+		set PCD {PlayerCoordsDecimal}
+		setsplit PCD " "
 		delay 100
 		ifnot Alive jump #abortjumpcheck
-	ifnot PlayerCoordsDecimal[1]|=|3 jump #checkjumploop2
+	ifnot PCD[1]|=|3 jump #checkjumploop2
 	if PlayerZ|<|46 jump #abortjumpcheck
 	set l_pos {PlayerZ}
 	set l_reltpdist 0

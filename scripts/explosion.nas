@@ -283,10 +283,11 @@ quit
 	set l_y {runArg2}
 	set l_z {runArg3}
 	// find the distance between the middle of the tnt block and the middle of the player on all axes
-	setsplit PlayerCoordsDecimal " "
-	set l_dx {PlayerCoordsDecimal[0]}
-	set l_dy {PlayerCoordsDecimal[1]}
-	set l_dz {PlayerCoordsDecimal[2]}
+	set PCD {PlayerCoordsDecimal}
+	setsplit PCD " "
+	set l_dx {PCD[0]}
+	set l_dy {PCD[1]}
+	set l_dz {PCD[2]}
 	setsub l_dx {l_x}
 	if l_x|=|PlayerX set l_dx 0
 	setsub l_dy {l_y}
@@ -325,10 +326,11 @@ quit
 	set l_y {runArg2}
 	set l_z {runArg3}
 	// find the distance between the middle of the tnt block and the middle of the player on all axes
-	setsplit PlayerCoordsDecimal " "
-	set l_dx {PlayerCoordsDecimal[0]}
-	set l_dy {PlayerCoordsDecimal[1]}
-	set l_dz {PlayerCoordsDecimal[2]}
+	set PCD {PlayerCoordsDecimal}
+	setsplit PCD " "
+	set l_dx {PCD[0]}
+	set l_dy {PCD[1]}
+	set l_dz {PCD[2]}
 	setsub l_dx {l_x}
 	if l_x|=|PlayerX set l_dx 0
 	setsub l_dy {l_y}
