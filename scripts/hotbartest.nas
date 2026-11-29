@@ -42,7 +42,8 @@ using no_runarg_underscore_conversion
 	gui hand true
 quit
 
-#Hotbar:onClientAction	
+#Hotbar:onClientAction
+	msg ACTION TYPE: {clientaction.type}
 	if label #Hotbar:on{clientaction.type} jump #Hotbar:on{clientaction.type}
 quit
 
