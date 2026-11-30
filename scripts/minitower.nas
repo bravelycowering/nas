@@ -1,14 +1,14 @@
 using local_packages
 
-include os/shinyiris+towerlib
+// include os/shinyiris+towerlib
 include os/bravelycowering+lib
 
 #onJoin
-	call #CTOHLib_Init
-	set ctohlib.error.not.in.parkour.practice.mode &cYou aren't allowed to use practice mode right now
+	// call #CTOHLib_Init
+	// set ctohlib.error.not.in.parkour.practice.mode &cYou aren't allowed to use practice mode right now
 	zonechangedevent async register #onZoneChanged
 	if label #map:{LevelName} call #map:{LevelName}
-	msg You can enable setting checkpoints by pressing &aP&7 (or by typing &a/in practice&7)
+	// msg You can enable setting checkpoints by pressing &aP&7 (or by typing &a/in practice&7)
 	definehotkey practice|P
 	definehotkey reset|R
 	jump #resetTime
@@ -16,7 +16,8 @@ quit
 
 #onZoneChanged
 	if zoneMotd|has|"+runlabel" call #callZone
-jump #CTOHLib_OnZoneChange
+// jump #CTOHLib_OnZoneChange
+quit
 
 #callZone
 	set zoneName {zone}
@@ -40,12 +41,12 @@ jump {zoneName[1]}
 quit
 
 #map:bravelycowering+minitower
-	set ctohlib.is.in.parkour true
+	// set ctohlib.is.in.parkour true
 	msg welcome to probably the most annoying map you will play today
 quit
 
 #map:bravelycowering+minitower2
-	set ctohlib.is.in.parkour true
+	// set ctohlib.is.in.parkour true
 	msg i felt bad for making the last one so hard, so ill give you an &aextra mid air jump&7 to beat this one
 quit
 
@@ -60,7 +61,7 @@ quit
 	setspawn 275 92 216 0 0
 	setdeathspawn 275 92 216 0 0
 	call #map:bravelycowering+minitower
-	set ctohlib.is.in.parkour false
+	// set ctohlib.is.in.parkour false
 	set minitower4:OpenCeilingPart #minitower4:removefakeminitower
 quit
 
@@ -104,7 +105,7 @@ quit
 
 #minitower4:Reveal
 	ifnot minitower4:Frozen quit
-	set ctohlib.is.in.parkour true
+	// set ctohlib.is.in.parkour true
 	env reset
 	set minitower4:Frozen false
 	unfreeze
@@ -201,18 +202,18 @@ quit
 
 #input
 	if runArg1|=|"clears" jump #showClearList|{runArg2}
-	if runArg1|=|"practice" jump #CTOHLib_TogglePracticeMode
-	if ctohlib.is.in.practice.mode quit
-	if runArg1|=|"reset" jump #reset
+	// if runArg1|=|"practice" jump #CTOHLib_TogglePracticeMode
+	// if ctohlib.is.in.practice.mode quit
+	// if runArg1|=|"reset" jump #reset
 quit
 
-#CTOHLib_Trigger_PracticeModeOn
-	msg Practice mode: &aON
-quit
+// #CTOHLib_Trigger_PracticeModeOn
+// 	msg Practice mode: &aON
+// quit
 
-#CTOHLib_Trigger_PracticeModeOff
-	msg Practice mode: &cOFF
-jump #resetTime
+// #CTOHLib_Trigger_PracticeModeOff
+// 	msg Practice mode: &cOFF
+// jump #resetTime
 
 #getNSuffixOverride[11]
 #getNSuffixOverride[12]
@@ -241,7 +242,7 @@ quit
 	allowmbrepeat
 	if beaten quit
 	set beaten true
-	if ctohlib.is.in.practice.mode jump #winPractice
+	// if ctohlib.is.in.practice.mode jump #winPractice
 	set final {epochMS}
 	setsub final {startMS}
 	call #Time:settimer|final
@@ -255,8 +256,8 @@ quit
 	msg &fYou completed &b{LevelName}&7 in &6{final.Timer}&f.
 quit
 
-#winPractice
-	cpemsg announce Congrats on making it to the top!
-	cpemsg smallannounce &bNow complete it without any checkpoints.
-	jump #CTOHLib_TogglePracticeMode
-quit
+// #winPractice
+// 	cpemsg announce Congrats on making it to the top!
+// 	cpemsg smallannounce &bNow complete it without any checkpoints.
+// 	jump #CTOHLib_TogglePracticeMode
+// quit
