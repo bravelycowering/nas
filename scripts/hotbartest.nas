@@ -4,7 +4,7 @@ using no_runarg_underscore_conversion
 // lib test
 
 #Hotbar:onJoin
-	set  whatever we want
+	set   { }
 	// calibrate and clear hotbar
 	gui hotbar false
 	gui hand false
