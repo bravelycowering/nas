@@ -27,6 +27,15 @@ using no_runarg_underscore_conversion
 	set cardcount 0
 	cpemsg bot1 &a/in&f Cards: {cardcount}
 	inventory clear
+	sethotbar 0 0
+	sethotbar 0 1
+	sethotbar 0 2
+	sethotbar 0 3
+	sethotbar 0 4
+	sethotbar 0 5
+	sethotbar 0 6
+	sethotbar 0 7
+	sethotbar 0 8
 quit
 
 #syncInventory
@@ -229,6 +238,16 @@ quit
 	set drawninarow 0
 	cpemsg bot1 &a/in&f Cards: {cardcount}
 	resetdata packages cards[*]
+	inventory clear
+	sethotbar 0 0
+	sethotbar 0 1
+	sethotbar 0 2
+	sethotbar 0 3
+	sethotbar 0 4
+	sethotbar 0 5
+	sethotbar 0 6
+	sethotbar 0 7
+	sethotbar 0 8
 	call #createdeck|deckcards|DECK.STANDARD
 quit
 
