@@ -36,7 +36,7 @@ quit
 	set l_s 1
 	#syncInventory.invloop
 		if cards[{l_i}]|<=|0 jump #syncInventory.invloop.endif
-			inventory order {l_c} {l_i}
+			inventory order {l_c} {l_s}
 			setadd l_s 1
 		#syncInventory.invloop.endif
 		setadd l_i 1
