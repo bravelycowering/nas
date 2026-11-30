@@ -26,6 +26,22 @@ using no_runarg_underscore_conversion
 	set lasttrashclick 0
 	set cardcount 0
 	cpemsg bot1 &a/in&f Cards: {cardcount}
+	inventory clear
+quit
+
+#syncInventory
+	inventory clear
+	set l_i 0
+	set l_c 256
+	set l_s 1
+	#syncInventory.invloop
+		if cards[{l_i}]|<=|0 jump #syncInventory.invloop.endif
+			inventory order {l_c} {l_i}
+			setadd l_s 1
+		#syncInventory.invloop.endif
+		setadd l_i 1
+		setadd l_c 1
+	if l_i|<|240 jump #syncInventory.invloop
 quit
 
 #input
@@ -110,6 +126,7 @@ quit
 	if cardcount|=|0 call #winner
 	placeblock {l_card.block} {click.coordsX} {l_y} {click.coordsZ}
 	setsub cards[{l_card.id}] 1
+	call #syncInventory
 	cpemsg bot1 &a/in&f Cards: {cardcount}
 	setrandrangedecimal l_pitch 0.9 1.1
 	localcs pos {l_coords} ui pagescroll:pitch({l_pitch})
@@ -221,6 +238,7 @@ quit
 	setsub deckcards.Length 1
 	set l_card {deckcards[{deckcards.Length}]}
 	setadd cards[{l_card}] 1
+	call #syncInventory
 	call #getcard|l_card|{l_card}
 	setadd drawninarow 1
 	if drawninarow|=|1 localmsg announce @color@nick&7 drew a card
