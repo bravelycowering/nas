@@ -43,7 +43,7 @@ using no_runarg_underscore_conversion
 quit
 
 #Hotbar:onClientAction
-	msg ACTION TYPE: {clientaction.type}
+	// msg ACTION TYPE: {clientaction.type}
 	if label #Hotbar:on{clientaction.type} jump #Hotbar:on{clientaction.type}
 quit
 
@@ -57,7 +57,7 @@ quit
 	set Hotbar[{Hotbar.Slot}] {PlayerHeldBlock}
 quit
 
-#Hotbar:onBlockListSelected
+#Hotbar:onInventorySelected
 	msg clicked on: {clientaction.value}
 	msg holding: {PlayerHeldBlock}
 	msg hotbar[{Hotbar.Slot}]: {Hotbar[{Hotbar.Slot}]}
