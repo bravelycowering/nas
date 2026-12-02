@@ -117,7 +117,7 @@ quit
 	if mines[{l_x},{l_y}] setadd l_mines 1
 	setsub l_x 1
 	if mines[{l_x},{l_y}] setadd l_mines 1
-	set slot[{l_x},{l_y}] {l_mines}
+	set slot[{runArg1},{runArg2}] {l_mines}
 quit
 
 #ouch
