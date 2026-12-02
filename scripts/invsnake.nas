@@ -64,5 +64,11 @@ quit
 	set inventory true
 	inventory toggle true
 	// do logic
-
+	set l_x {clientaction.value}
+	setsub l_x 3
+	set l_y {l_x}
+	setmod l_x 8
+	setdiv l_y 8
+	setrounddown l_y
+	msg {l_x} {l_y}
 quit
