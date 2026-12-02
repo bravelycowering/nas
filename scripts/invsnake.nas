@@ -34,9 +34,9 @@ quit
 	inventory clear
 	set l_i 2
 	set l_y 0
-	#clear.loop.y
+	#sendInv.loop.y
 		set l_x 0
-		#clear.loop.x
+		#sendInv.loop.x
 			set l_id {l_y}
 			setmul l_id 8
 			setadd l_id {l_x}
@@ -44,10 +44,10 @@ quit
 			inventory order {l_id} {l_i}
 			setadd l_x 1
 			setadd l_i 1
-		if l_x|<|8 jump #clear.loop.x
+		if l_x|<|8 jump #sendInv.loop.x
 		setadd l_y 1
 		setadd l_i 2
-	if l_y|<|8 jump #clear.loop.y
+	if l_y|<|8 jump #sendInv.loop.y
 quit
 
 #onClientAction
