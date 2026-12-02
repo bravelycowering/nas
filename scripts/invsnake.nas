@@ -19,6 +19,7 @@ using no_runarg_underscore_conversion
 	set IDS[mine] 643
 	set IDS.MIN 3
 	set IDS.MAX 706
+	set revealqueue.Length 0
 	call #reset
 	call #sendInv
 	clientactionevent sync register #onClientAction
@@ -59,6 +60,8 @@ quit
 
 #reset
 	resetdata packages mines[*]
+	resetdata packages safe[*]
+	resetdata packages revealqueue*
 	resetdata packages revealed[*]
 	set generated
 	set l_x 0
@@ -130,32 +133,68 @@ quit
 quit
 
 #reveal
-	set l_x {runArg1}
-	set l_y {runArg2}
-	if mines[{l_x},{l_y}] jump #ouch
-	set l_mines 0
-	setsub l_x 1
-	if mines[{l_x},{l_y}] setadd l_mines 1
-	setsub l_y 1
-	if mines[{l_x},{l_y}] setadd l_mines 1
-	setadd l_x 1
-	if mines[{l_x},{l_y}] setadd l_mines 1
-	setadd l_x 1
-	if mines[{l_x},{l_y}] setadd l_mines 1
-	setadd l_y 1
-	if mines[{l_x},{l_y}] setadd l_mines 1
-	setadd l_y 1
-	if mines[{l_x},{l_y}] setadd l_mines 1
-	setsub l_x 1
-	if mines[{l_x},{l_y}] setadd l_mines 1
-	setsub l_x 1
-	if mines[{l_x},{l_y}] setadd l_mines 1
-	set slot[{runArg1},{runArg2}] {l_mines}
+	set revealqueue[{revealqueue.Length}] {runArg1},{runArg2}
+	setadd revealqueue.Length 1
+	#reveal.loop
+		setsub revealqueue.Length 1
+		setsplit revealqueue[{revealqueue.Length}] ,
+		set l_x {revealqueue[{revealqueue.Length}][0]}
+		set l_y {revealqueue[{revealqueue.Length}][1]}
+		if mines[{l_x},{l_y}] jump #ouch
+		set l_mines 0
+		setsub l_x 1
+		if mines[{l_x},{l_y}] setadd l_mines 1
+		setsub l_y 1
+		if mines[{l_x},{l_y}] setadd l_mines 1
+		setadd l_x 1
+		if mines[{l_x},{l_y}] setadd l_mines 1
+		setadd l_x 1
+		if mines[{l_x},{l_y}] setadd l_mines 1
+		setadd l_y 1
+		if mines[{l_x},{l_y}] setadd l_mines 1
+		setadd l_y 1
+		if mines[{l_x},{l_y}] setadd l_mines 1
+		setsub l_x 1
+		if mines[{l_x},{l_y}] setadd l_mines 1
+		setsub l_x 1
+		if mines[{l_x},{l_y}] setadd l_mines 1
+		set slot[{revealqueue[{revealqueue.Length}]}] {l_mines}
+		if l_mines|=|0 jump #reveal.loop.end
+		// queue reveals
+		setsub l_y 1
+		if slot[{l_x},{l_y}]|=|blank set revealqueue[{revealqueue.Length}] {l_x},{l_y}
+		if slot[{l_x},{l_y}]|=|blank setadd revealqueue.Length 1
+		setsub l_y 1
+		if slot[{l_x},{l_y}]|=|blank set revealqueue[{revealqueue.Length}] {l_x},{l_y}
+		if slot[{l_x},{l_y}]|=|blank setadd revealqueue.Length 1
+		setadd l_x 1
+		if slot[{l_x},{l_y}]|=|blank set revealqueue[{revealqueue.Length}] {l_x},{l_y}
+		if slot[{l_x},{l_y}]|=|blank setadd revealqueue.Length 1
+		setadd l_x 1
+		if slot[{l_x},{l_y}]|=|blank set revealqueue[{revealqueue.Length}] {l_x},{l_y}
+		if slot[{l_x},{l_y}]|=|blank setadd revealqueue.Length 1
+		setadd l_y 1
+		if slot[{l_x},{l_y}]|=|blank set revealqueue[{revealqueue.Length}] {l_x},{l_y}
+		if slot[{l_x},{l_y}]|=|blank setadd revealqueue.Length 1
+		setadd l_y 1
+		if slot[{l_x},{l_y}]|=|blank set revealqueue[{revealqueue.Length}] {l_x},{l_y}
+		if slot[{l_x},{l_y}]|=|blank setadd revealqueue.Length 1
+		setsub l_x 1
+		if slot[{l_x},{l_y}]|=|blank set revealqueue[{revealqueue.Length}] {l_x},{l_y}
+		if slot[{l_x},{l_y}]|=|blank setadd revealqueue.Length 1
+		setsub l_x 1
+		if slot[{l_x},{l_y}]|=|blank set revealqueue[{revealqueue.Length}] {l_x},{l_y}
+		if slot[{l_x},{l_y}]|=|blank setadd revealqueue.Length 1
+	#reveal.loop.end
+	if revealqueue.Length|>|1 jump #reveal.loop
 quit
 
 #ouch
 	set slot[{l_x},{l_y}] mine
-quit
+	call #sendInv
+	inventory toggle true
+	msg you lose
+terminate
 
 #onFieldClick
 	ifnot generated call #generate|{l_click.x}|{l_click.y}
