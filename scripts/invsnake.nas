@@ -9,6 +9,7 @@ using no_runarg_underscore_conversion
 	inventory order Y 7
 	inventory toggle true
 	set menu true
+	clientactionevent sync register #onClientAction
 quit
 
 #clear
