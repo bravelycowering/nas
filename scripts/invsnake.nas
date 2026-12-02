@@ -171,27 +171,35 @@ quit
 		setsub l_y 1
 		if slot[{l_x},{l_y}]|=|"blank" set revealqueue[{revealqueue.Length}] {l_x},{l_y}
 		if slot[{l_x},{l_y}]|=|"blank" setadd revealqueue.Length 1
+		if slot[{l_x},{l_y}]|=|"blank" set slot[{l_x},{l_y}] queued
 		setsub l_y 1
 		if slot[{l_x},{l_y}]|=|"blank" set revealqueue[{revealqueue.Length}] {l_x},{l_y}
 		if slot[{l_x},{l_y}]|=|"blank" setadd revealqueue.Length 1
+		if slot[{l_x},{l_y}]|=|"blank" set slot[{l_x},{l_y}] queued
 		setadd l_x 1
 		if slot[{l_x},{l_y}]|=|"blank" set revealqueue[{revealqueue.Length}] {l_x},{l_y}
 		if slot[{l_x},{l_y}]|=|"blank" setadd revealqueue.Length 1
+		if slot[{l_x},{l_y}]|=|"blank" set slot[{l_x},{l_y}] queued
 		setadd l_x 1
 		if slot[{l_x},{l_y}]|=|"blank" set revealqueue[{revealqueue.Length}] {l_x},{l_y}
 		if slot[{l_x},{l_y}]|=|"blank" setadd revealqueue.Length 1
+		if slot[{l_x},{l_y}]|=|"blank" set slot[{l_x},{l_y}] queued
 		setadd l_y 1
 		if slot[{l_x},{l_y}]|=|"blank" set revealqueue[{revealqueue.Length}] {l_x},{l_y}
 		if slot[{l_x},{l_y}]|=|"blank" setadd revealqueue.Length 1
+		if slot[{l_x},{l_y}]|=|"blank" set slot[{l_x},{l_y}] queued
 		setadd l_y 1
 		if slot[{l_x},{l_y}]|=|"blank" set revealqueue[{revealqueue.Length}] {l_x},{l_y}
 		if slot[{l_x},{l_y}]|=|"blank" setadd revealqueue.Length 1
+		if slot[{l_x},{l_y}]|=|"blank" set slot[{l_x},{l_y}] queued
 		setsub l_x 1
 		if slot[{l_x},{l_y}]|=|"blank" set revealqueue[{revealqueue.Length}] {l_x},{l_y}
 		if slot[{l_x},{l_y}]|=|"blank" setadd revealqueue.Length 1
+		if slot[{l_x},{l_y}]|=|"blank" set slot[{l_x},{l_y}] queued
 		setsub l_x 1
 		if slot[{l_x},{l_y}]|=|"blank" set revealqueue[{revealqueue.Length}] {l_x},{l_y}
 		if slot[{l_x},{l_y}]|=|"blank" setadd revealqueue.Length 1
+		if slot[{l_x},{l_y}]|=|"blank" set slot[{l_x},{l_y}] queued
 	#reveal.loop.end
 	if revealqueue.Length|>|1 jump #reveal.loop
 quit
