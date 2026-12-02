@@ -54,7 +54,7 @@ quit
 		set mines[{l_x},{l_y}] true
 		set minelist[{minelist.Length}] {l_x},{l_y}
 		setadd minelist.Length 1
-		setsub tilesleft
+		setsub tilesleft 1
 	if l_i|<|10 jump #generate.loop
 	set generated true
 quit
