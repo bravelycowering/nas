@@ -21,12 +21,31 @@ using no_runarg_underscore_conversion
 quit
 
 #generate
+	set l_x {runArg1}
+	set l_y {runArg2}
+	set safe[{l_x},{l_y}] true
+	setsub l_x 1
+	set safe[{l_x},{l_y}] true
+	setsub l_y 1
+	set safe[{l_x},{l_y}] true
+	setadd l_x 1
+	set safe[{l_x},{l_y}] true
+	setadd l_x 1
+	set safe[{l_x},{l_y}] true
+	setadd l_y 1
+	set safe[{l_x},{l_y}] true
+	setadd l_y 1
+	set safe[{l_x},{l_y}] true
+	setsub l_x 1
+	set safe[{l_x},{l_y}] true
+	setsub l_x 1
+	set safe[{l_x},{l_y}] true
 	set l_i 0
 	#generate.loop
 		setrandrange l_x 0 7
 		setrandrange l_y 0 7
 		if mines[{l_x},{l_y}] jump #generate.loop
-		if mines[{runArg1},{runArg2}] jump #generate.loop
+		if safe[{l_x},{l_y}] jump #generate.loop
 		setadd l_i 1
 		set mines[{l_x},{l_y}] true
 	if l_i|<|10 jump #generate.loop
