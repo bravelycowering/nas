@@ -162,29 +162,29 @@ quit
 		ifnot l_mines|=|0 jump #reveal.loop.end
 		// queue reveals
 		setsub l_y 1
-		if slot[{l_x},{l_y}]|=|blank set revealqueue[{revealqueue.Length}] {l_x},{l_y}
-		if slot[{l_x},{l_y}]|=|blank setadd revealqueue.Length 1
+		if slot[{l_x},{l_y}]|=|"blank" set revealqueue[{revealqueue.Length}] {l_x},{l_y}
+		if slot[{l_x},{l_y}]|=|"blank" setadd revealqueue.Length 1
 		setsub l_y 1
-		if slot[{l_x},{l_y}]|=|blank set revealqueue[{revealqueue.Length}] {l_x},{l_y}
-		if slot[{l_x},{l_y}]|=|blank setadd revealqueue.Length 1
+		if slot[{l_x},{l_y}]|=|"blank" set revealqueue[{revealqueue.Length}] {l_x},{l_y}
+		if slot[{l_x},{l_y}]|=|"blank" setadd revealqueue.Length 1
 		setadd l_x 1
-		if slot[{l_x},{l_y}]|=|blank set revealqueue[{revealqueue.Length}] {l_x},{l_y}
-		if slot[{l_x},{l_y}]|=|blank setadd revealqueue.Length 1
+		if slot[{l_x},{l_y}]|=|"blank" set revealqueue[{revealqueue.Length}] {l_x},{l_y}
+		if slot[{l_x},{l_y}]|=|"blank" setadd revealqueue.Length 1
 		setadd l_x 1
-		if slot[{l_x},{l_y}]|=|blank set revealqueue[{revealqueue.Length}] {l_x},{l_y}
-		if slot[{l_x},{l_y}]|=|blank setadd revealqueue.Length 1
+		if slot[{l_x},{l_y}]|=|"blank" set revealqueue[{revealqueue.Length}] {l_x},{l_y}
+		if slot[{l_x},{l_y}]|=|"blank" setadd revealqueue.Length 1
 		setadd l_y 1
-		if slot[{l_x},{l_y}]|=|blank set revealqueue[{revealqueue.Length}] {l_x},{l_y}
-		if slot[{l_x},{l_y}]|=|blank setadd revealqueue.Length 1
+		if slot[{l_x},{l_y}]|=|"blank" set revealqueue[{revealqueue.Length}] {l_x},{l_y}
+		if slot[{l_x},{l_y}]|=|"blank" setadd revealqueue.Length 1
 		setadd l_y 1
-		if slot[{l_x},{l_y}]|=|blank set revealqueue[{revealqueue.Length}] {l_x},{l_y}
-		if slot[{l_x},{l_y}]|=|blank setadd revealqueue.Length 1
+		if slot[{l_x},{l_y}]|=|"blank" set revealqueue[{revealqueue.Length}] {l_x},{l_y}
+		if slot[{l_x},{l_y}]|=|"blank" setadd revealqueue.Length 1
 		setsub l_x 1
-		if slot[{l_x},{l_y}]|=|blank set revealqueue[{revealqueue.Length}] {l_x},{l_y}
-		if slot[{l_x},{l_y}]|=|blank setadd revealqueue.Length 1
+		if slot[{l_x},{l_y}]|=|"blank" set revealqueue[{revealqueue.Length}] {l_x},{l_y}
+		if slot[{l_x},{l_y}]|=|"blank" setadd revealqueue.Length 1
 		setsub l_x 1
-		if slot[{l_x},{l_y}]|=|blank set revealqueue[{revealqueue.Length}] {l_x},{l_y}
-		if slot[{l_x},{l_y}]|=|blank setadd revealqueue.Length 1
+		if slot[{l_x},{l_y}]|=|"blank" set revealqueue[{revealqueue.Length}] {l_x},{l_y}
+		if slot[{l_x},{l_y}]|=|"blank" setadd revealqueue.Length 1
 	#reveal.loop.end
 	if revealqueue.Length|>|1 jump #reveal.loop
 quit
