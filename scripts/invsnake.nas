@@ -13,12 +13,30 @@ using no_runarg_underscore_conversion
 	set IDS[blank] 515
 	set IDS[flag] 579
 	set IDS[mine] 643
+	set IDS.MIN 3
+	set IDS.MAX 706
 	call #reset
 	call #sendInv
 	clientactionevent sync register #onClientAction
 quit
 
+#generate
+	set l_i 0
+	#generate.loop
+		setrandrange l_x 0 7
+		setrandrange l_y 0 7
+		if mines[{l_x},{l_y}] jump #generate.loop
+		if mines[{runArg1}] jump #generate.loop
+		setadd l_i 1
+		set mines[{l_x},{l_y}] true
+	if l_i|<|10 jump #generate.loop
+	set generated true
+quit
+
 #reset
+	resetdata packages mines[*]
+	resetdata packages revealed[*]
+	set generated
 	set l_x 0
 	#clear.loop.x
 		set l_y 0
@@ -41,7 +59,7 @@ quit
 			setmul l_id 8
 			setadd l_id {l_x}
 			setadd l_id {IDS[{slot[{l_x},{l_y}]}]}
-			inventory order {l_id} {l_i}
+			ifnot IDS[{slot[{l_x},{l_y}]}]|=|"" inventory order {l_id} {l_i}
 			setadd l_x 1
 			setadd l_i 1
 		if l_x|<|8 jump #sendInv.loop.x
@@ -62,15 +80,51 @@ quit
 quit
 
 #onInventorySelected
-	// cancel inv close
-	set inventory true
-	inventory toggle true
 	// do logic
-	set l_x {clientaction.value}
-	setsub l_x 3
-	set l_y {l_x}
-	setmod l_x 8
-	setdiv l_y 8
-	setrounddown l_y
-	msg {l_x} {l_y}
+	if clientaction.value|<|IDS.MIN jump #skipFieldClick
+	if clientaction.value|>|IDS.MAX jump #skipFieldClick
+		set l_click.x {clientaction.value}
+		setsub l_click.x 3
+		setmod l_click.x 64
+		set l_click.y {l_click.x}
+		setmod l_click.x 8
+		setdiv l_click.y 8
+		setrounddown l_click.y
+		call #onFieldClick
+	#skipFieldClick
+	// reopen inv
+	inventory toggle true
 quit
+
+#reveal
+	set l_x {runArg1}
+	set l_y {runArg2}
+	if mines[{l_x},{l_y}] jump #ouch
+	set l_mines 0
+	setsub l_x 1
+	if mines[{l_x},{l_y}] setadd l_mines 1
+	setsub l_y 1
+	if mines[{l_x},{l_y}] setadd l_mines 1
+	setadd l_x 1
+	if mines[{l_x},{l_y}] setadd l_mines 1
+	setadd l_x 1
+	if mines[{l_x},{l_y}] setadd l_mines 1
+	setadd l_y 1
+	if mines[{l_x},{l_y}] setadd l_mines 1
+	setadd l_y 1
+	if mines[{l_x},{l_y}] setadd l_mines 1
+	setsub l_x 1
+	if mines[{l_x},{l_y}] setadd l_mines 1
+	setsub l_x 1
+	if mines[{l_x},{l_y}] setadd l_mines 1
+	set slot[{l_x},{l_y}] {l_mines}
+quit
+
+#ouch
+	set slot[{l_x},{l_y}] mine
+quit
+
+#onFieldClick
+	ifnot generated call #generate
+	call #reveal|{l_click.x}|{l_click.y}
+jump #sendInv
