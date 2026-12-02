@@ -2,6 +2,10 @@ using local_packages
 using no_runarg_underscore_conversion
 
 #onJoin
+	gui crosshair false
+	gui hand false
+	gui hotbar false
+	gui barSize 1
 	set IDS[1] 3
 	set IDS[2] 67
 	set IDS[3] 131
@@ -18,6 +22,7 @@ using no_runarg_underscore_conversion
 	call #reset
 	call #sendInv
 	clientactionevent sync register #onClientAction
+	inventory toggle true
 quit
 
 #generate
