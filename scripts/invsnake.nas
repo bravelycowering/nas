@@ -93,6 +93,7 @@ quit
 		setdiv l_click.y 8
 		setrounddown l_click.y
 		call #onFieldClick
+		inventory toggle true
 	#skipFieldClick
 quit
 
