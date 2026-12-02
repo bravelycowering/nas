@@ -19,7 +19,6 @@ using no_runarg_underscore_conversion
 	set IDS[mine] 643
 	set IDS.MIN 3
 	set IDS.MAX 706
-	set revealqueue.Length 0
 	call #reset
 	call #sendInv
 	clientactionevent sync register #onClientAction
@@ -63,6 +62,7 @@ quit
 	resetdata packages safe[*]
 	resetdata packages revealqueue*
 	resetdata packages revealed[*]
+	set revealqueue.Length 0
 	set generated
 	set l_x 0
 	#clear.loop.x
@@ -159,7 +159,7 @@ quit
 		setsub l_x 1
 		if mines[{l_x},{l_y}] setadd l_mines 1
 		set slot[{revealqueue[{revealqueue.Length}]}] {l_mines}
-		if l_mines|=|0 jump #reveal.loop.end
+		ifnot l_mines|=|0 jump #reveal.loop.end
 		// queue reveals
 		setsub l_y 1
 		if slot[{l_x},{l_y}]|=|blank set revealqueue[{revealqueue.Length}] {l_x},{l_y}
