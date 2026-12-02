@@ -31,6 +31,7 @@ quit
 quit
 
 #sendInv
+	inventory clear
 	set l_i 2
 	set l_y 0
 	#clear.loop.y
@@ -40,6 +41,7 @@ quit
 			setmul l_id 8
 			setadd l_id {l_x}
 			setadd l_id {IDS[{slot[{l_x},{l_y}]}]}
+			inventory order {l_id} {l_i}
 			setadd l_x 1
 			setadd l_i 1
 		if l_x|<|8 jump #clear.loop.x
