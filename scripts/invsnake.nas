@@ -20,7 +20,6 @@ using no_runarg_underscore_conversion
 	set IDS.MIN 3
 	set IDS.MAX 706
 	call #reset
-	call #sendInv
 	clientactionevent sync register #onClientAction
 	inventory toggle true
 quit
@@ -53,6 +52,9 @@ quit
 		if safe[{l_x},{l_y}] jump #generate.loop
 		setadd l_i 1
 		set mines[{l_x},{l_y}] true
+		set minelist[{minelist.Length}] {l_x},{l_y}
+		setadd minelist.Length 1
+		setsub tilesleft
 	if l_i|<|10 jump #generate.loop
 	set generated true
 quit
@@ -61,9 +63,12 @@ quit
 	resetdata packages mines[*]
 	resetdata packages safe[*]
 	resetdata packages revealqueue*
+	resetdata packages minelist*
 	resetdata packages revealed[*]
 	set revealqueue.Length 0
+	set minelist.Length 0
 	set generated
+	set tilesleft 64
 	set l_x 0
 	#clear.loop.x
 		set l_y 0
@@ -73,7 +78,7 @@ quit
 		if l_y|<|8 jump #clear.loop.y
 		setadd l_x 1
 	if l_x|<|8 jump #clear.loop.x
-quit
+jump #sendInv
 
 #sendInv
 	inventory clear
@@ -159,6 +164,8 @@ quit
 		setsub l_x 1
 		if mines[{l_x},{l_y}] setadd l_mines 1
 		set slot[{revealqueue[{revealqueue.Length}]}] {l_mines}
+		setsub tilesleft 1
+		if tilesleft|=|0 msg &aYOU WIN!!!
 		ifnot l_mines|=|0 jump #reveal.loop.end
 		// queue reveals
 		setsub l_y 1
@@ -190,13 +197,18 @@ quit
 quit
 
 #ouch
-	set slot[{l_x},{l_y}] mine
+	#ouch.loop
+		setsub minelist.Length 1
+		set slot[{minelist[{minelist.Length}]}] mine
+	if minelist.Length|>|0 jump #ouch.loop
 	call #sendInv
 	inventory toggle true
-	msg you lose
+	msg &myou lose
 terminate
 
 #onFieldClick
 	ifnot generated call #generate|{l_click.x}|{l_click.y}
+	if minelist.Length|=|0 jump #reset
+	if tilesleft|=|0 jump #reset
 	call #reveal|{l_click.x}|{l_click.y}
 jump #sendInv
