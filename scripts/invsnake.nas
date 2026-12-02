@@ -26,7 +26,7 @@ quit
 		setrandrange l_x 0 7
 		setrandrange l_y 0 7
 		if mines[{l_x},{l_y}] jump #generate.loop
-		if mines[{runArg1}] jump #generate.loop
+		if mines[{runArg1},{runArg2}] jump #generate.loop
 		setadd l_i 1
 		set mines[{l_x},{l_y}] true
 	if l_i|<|10 jump #generate.loop
@@ -126,6 +126,6 @@ quit
 quit
 
 #onFieldClick
-	ifnot generated call #generate
+	ifnot generated call #generate|{l_click.x}|{l_click.y}
 	call #reveal|{l_click.x}|{l_click.y}
 jump #sendInv
