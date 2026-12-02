@@ -2,42 +2,50 @@ using local_packages
 using no_runarg_underscore_conversion
 
 #onJoin
-	inventory clear
-	inventory order P 4
-	inventory order L 5
-	inventory order A 6
-	inventory order Y 7
-	inventory toggle true
-	set menu true
+	set IDS[1] 3
+	set IDS[2] 67
+	set IDS[3] 131
+	set IDS[4] 195
+	set IDS[5] 259
+	set IDS[6] 323
+	set IDS[7] 387
+	set IDS[8] 451
+	set IDS[blank] 515
+	set IDS[flag] 579
+	set IDS[mine] 643
+	call #reset
+	call #sendInv
 	clientactionevent sync register #onClientAction
 quit
 
-#clear
-	inventory clear
-	inventory order 760 10
-	inventory order 761 20
-	inventory order 762 30
-	inventory order 763 40
-	inventory order 764 50
-	inventory order 765 60
-	inventory order 766 70
-	inventory order 767 80
-	inventory toggle true
+#reset
+	set l_x 0
+	#clear.loop.x
+		set l_y 0
+		#clear.loop.y
+			set slot[{l_x},{l_y}] blank
+			setadd l_y 1
+		if l_y|<|8 jump #clear.loop.y
+		setadd l_x 1
+	if l_x|<|8 jump #clear.loop.x
 quit
 
-#setSlot
-	set slot[{runArg1},{runArg2}] {runArg3}
-	set l_pos {runArg2}
-	setmul l_pos 10
-	setadd l_pos {runArg1}
-	set l_id {runArg3}
-	ifnot l_id|=|32 jump #skipSnakePart
-		set l_id 680
-		setadd l_id {l_pos}
-	#skipSnakePart
-	setadd l_pos 1
-	inventory order {l_id} {l_pos}
-	if inventory inventory toggle true
+#sendInv
+	set l_i 2
+	set l_y 0
+	#clear.loop.y
+		set l_x 0
+		#clear.loop.x
+			set l_id {l_y}
+			setmul l_id 8
+			setadd l_id {l_x}
+			setadd l_id {IDS[{slot[{l_x},{l_y}]}]}
+			setadd l_x 1
+			setadd l_i 1
+		if l_x|<|8 jump #clear.loop.x
+		setadd l_y 1
+		setadd l_i 2
+	if l_y|<|8 jump #clear.loop.y
 quit
 
 #onClientAction
@@ -52,6 +60,9 @@ quit
 quit
 
 #onInventorySelected
+	// cancel inv close
 	set inventory true
 	inventory toggle true
+	// do logic
+
 quit
