@@ -80,6 +80,8 @@ quit
 quit
 
 #onInventorySelected
+	// reopen inv
+	inventory toggle true
 	// do logic
 	if clientaction.value|<|IDS.MIN jump #skipFieldClick
 	if clientaction.value|>|IDS.MAX jump #skipFieldClick
@@ -92,8 +94,6 @@ quit
 		setrounddown l_click.y
 		call #onFieldClick
 	#skipFieldClick
-	// reopen inv
-	inventory toggle true
 quit
 
 #reveal
