@@ -69,6 +69,14 @@ quit
 
 #sendInv
 	inventory clear
+	inventory order 760 1
+	inventory order 761 11
+	inventory order 762 21
+	inventory order 763 31
+	inventory order 764 41
+	inventory order 765 51
+	inventory order 766 61
+	inventory order 767 71
 	set l_i 2
 	set l_y 0
 	#sendInv.loop.y
