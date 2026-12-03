@@ -219,6 +219,7 @@ terminate
 	msg &aYOU WIN!!!
 	cs me collect giant pizza
 	call #sendInv
+	inventory toggle true
 terminate
 
 #onFieldClick
