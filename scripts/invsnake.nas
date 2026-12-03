@@ -218,5 +218,5 @@ terminate
 	ifnot generated call #generate|{l_click.x}|{l_click.y}
 	if minelist.Length|=|0 jump #reset
 	if tilesleft|=|0 jump #reset
-	call #reveal|{l_click.x}|{l_click.y}
+	if slot[{l_click.x},{l_click.y}]|=|"blank" call #reveal|{l_click.x}|{l_click.y}
 jump #sendInv
