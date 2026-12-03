@@ -165,7 +165,7 @@ quit
 		if mines[{l_x},{l_y}] setadd l_mines 1
 		set slot[{revealqueue[{revealqueue.Length}]}] {l_mines}
 		setsub tilesleft 1
-		if tilesleft|=|0 msg &aYOU WIN!!!
+		if tilesleft|=|0 jump #winner
 		ifnot l_mines|=|0 jump #reveal.loop.end
 		// queue reveals
 		setsub l_y 1
@@ -211,7 +211,14 @@ quit
 	if minelist.Length|>|0 jump #ouch.loop
 	call #sendInv
 	inventory toggle true
+	cs me explosion:choose(8)
 	msg &myou lose
+terminate
+
+#winner
+	msg &aYOU WIN!!!
+	cs me collect giant pizza
+	call #sendInv
 terminate
 
 #onFieldClick
@@ -219,4 +226,5 @@ terminate
 	if minelist.Length|=|0 jump #reset
 	if tilesleft|=|0 jump #reset
 	if slot[{l_click.x},{l_click.y}]|=|"blank" call #reveal|{l_click.x}|{l_click.y}
+	cs me click:choose(3)
 jump #sendInv
