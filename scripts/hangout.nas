@@ -366,5 +366,5 @@ jump #tryMove|{runArg1}|{runArg2}|{moveto[0]} {moveto[1]} {moveto[2]}
 	ifnot label #MOVABLE[{clickedID}] quit
 	placeblock {movetoID} {runArg2}
 	placeblock {myID} {runArg3}
-	ifnot MOVESTAT[{myID}]|=|"" setadd statistics.moved..{MOVESTAT[{myID}]} 1
+	ifnot MOVESTAT[{myID}]|=|"" setadd statistics.moved.{MOVESTAT[{myID}]}. 1
 quit
