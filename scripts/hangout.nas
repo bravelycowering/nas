@@ -150,7 +150,7 @@ quit
 	msg &u  - Barrels rolled:&a {statistics.moved.barrel.}
 	msg &u  - Crates moved:&a {statistics.moved.crate.}
 	msg &u  - Benches misplaced:&a {statistics.moved.bench.}
-	msg &u  - Chests discovered:&a {statistics.chests.}
+	msg &u  - Chests opened:&a {statistics.chests.}
 	msg &u  - Doors knocked:&a {statistics.interact.door.}
 quit
 
@@ -222,6 +222,7 @@ quit
 	set l_timeleft {runArg1}
 	setsub l_timeleft {epochMS}
 	call #Time:setduration|l_timeleft
+	effect puff {coords[0]} {coords[1]} {coords[2]} 0 -1 0
 	msg You must wait {l_timeleft.Duration} before "finding" this reward again.
 quit
 
