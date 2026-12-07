@@ -41,3 +41,20 @@ jump #Push.click
 	setrandlist l_step stepleft|stepright
 	cs pos {click.coords} solidmetal {l_step}:volume(2)
 jump #Push.click
+
+#onCoord:758
+	tempblock 53 {MBCoords} true
+	if tempblock[{MBX},{MBY},{MBZ}]|=|53 quit
+	set tempblock[{MBX},{MBY},{MBZ}] 53
+	cs pos {MBCoords} snow:skip(0.1):pitch(1.5)
+quit
+
+#onClick:656
+	placeblock 759 {click.coords}
+	cs pos {click.coords} click:choose(3):volume(0.5)
+quit
+
+#onClick:759
+	placeblock 656 {click.coords}
+	cs pos {click.coords} click:choose(3):volume(0.5)
+quit
