@@ -4,7 +4,7 @@ using quit_resets_runargs
 using no_runarg_underscore_conversion
 
 #ave:version
-	msg 2
+	msg 3
 quit
 
 #onJoin:bravelycowering
@@ -42,7 +42,7 @@ jump #Push.click
 	cs pos {click.coords} solidmetal {l_step}:volume(2)
 jump #Push.click
 
-#onCoord:758
+#onCoordID:758
 	tempblock 53 {MBCoords} true
 	if tempblock[{MBX},{MBY},{MBZ}]|=|53 quit
 	set tempblock[{MBX},{MBY},{MBZ}] 53
@@ -56,5 +56,5 @@ quit
 
 #onClick:757
 	placeblock 656 {click.coords}
-	cs pos {click.coords} click:choose(3):volume(0.5)
+	cs pos {click.coords} click:choose(3):pitch(1.5):volume(0.5)
 quit
