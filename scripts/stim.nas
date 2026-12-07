@@ -4,7 +4,7 @@ using quit_resets_runargs
 using no_runarg_underscore_conversion
 
 #ave:version
-	msg 1
+	msg 2
 quit
 
 #onJoin:bravelycowering
@@ -50,11 +50,11 @@ jump #Push.click
 quit
 
 #onClick:656
-	placeblock 759 {click.coords}
+	placeblock 757 {click.coords}
 	cs pos {click.coords} click:choose(3):volume(0.5)
 quit
 
-#onClick:759
+#onClick:757
 	placeblock 656 {click.coords}
 	cs pos {click.coords} click:choose(3):volume(0.5)
 quit
