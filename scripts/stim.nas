@@ -1,6 +1,11 @@
+using allow_include
 using local_packages
 using quit_resets_runargs
 using no_runarg_underscore_conversion
+
+#ave:version
+	msg 1
+quit
 
 #onJoin:bravelycowering
 	set Push.141.Moveable true
