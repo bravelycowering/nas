@@ -4,7 +4,7 @@ using quit_resets_runargs
 using no_runarg_underscore_conversion
 
 #ave:version
-	msg 3
+	msg 4
 quit
 
 #onJoin:bravelycowering
@@ -44,9 +44,6 @@ jump #Push.click
 
 #onCoordID:758
 	tempblock 53 {MBCoords} true
-	if tempblock[{MBX},{MBY},{MBZ}]|=|53 quit
-	set tempblock[{MBX},{MBY},{MBZ}] 53
-	cs pos {MBCoords} snow:skip(0.1):pitch(1.5)
 quit
 
 #onClick:656
