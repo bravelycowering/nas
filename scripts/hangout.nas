@@ -33,7 +33,7 @@ include os/bravelycowering+lib
 
 #onJoin
 	clickevent sync register #onClick
-	set coins 0
+	set coins. 0
 	set flowertalkprogress 0
 	set flowertalkstate monologue
 	// set push constants
@@ -141,9 +141,9 @@ quit
 quit
 
 #showStats
-	if coins|=|1 set coinword coin
+	if coins.|=|1 set coinword coin
 	else set coinword coins
-	msg &uYou have &f{coins}&6 imaginary {coinword}&u.
+	msg &uYou have &f{coins.}&6 imaginary {coinword}&u.
 	msg &uHere's some stats:
 	msg &u  - Computers read:&a {statistics.interact.computer}
 	msg &u  - Barrels rolled:&a {statistics.moved.barrel}
@@ -196,11 +196,15 @@ quit
 quit
 
 #chestReward:coins
+	set l_cooldown chest_cooldown[{coords[0]},{coords[1]},{coords[2]}].
+	if epochMS|<|{l_cooldown} jump #chestReward:cooldown|{{l_cooldown}}
+	set {l_cooldown} 64800000
+	setadd {l_cooldown} {epochMS}
 	if runArg2|=|1 msg You just found &f1 &6imaginary coin&7!
 	else msg You just found &f{runArg2} &6imaginary coins&7!
 	setrandrange variant 2 4
 	cs pos {coords} coin:choose({variant})
-	setadd coins {runArg2}
+	setadd coins. {runArg2}
 	setadd coords[1] 0.75
 	effect coin {coords[0]} {coords[1]} {coords[2]} 0 -1 0
 	ifnot runArg2|>|1 quit
@@ -211,6 +215,13 @@ quit
 		setrandrange l_z -10 10
 		effect coin {coords[0]} {coords[1]} {coords[2]} {l_x} -10 {l_z}
 	if l_i|<|runArg2 jump #chestReward:coins.loop
+quit
+
+#chestReward:cooldown
+	set l_timeleft {runArg1}
+	setsub l_timeleft {epochMS}
+	call #Time:setduration|l_timeleft
+	msg You must wait {l_timeleft.Duration} before "finding" this reward again.
 quit
 
 #chestReward:item
