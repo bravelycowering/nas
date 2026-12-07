@@ -33,7 +33,7 @@ include os/bravelycowering+lib
 
 #onJoin
 	clickevent sync register #onClick
-	set coins. 0
+	if coins.|=|"" set coins. 0
 	set flowertalkprogress 0
 	set flowertalkstate monologue
 	// set push constants
@@ -67,14 +67,14 @@ include os/bravelycowering+lib
 	set TRANSFORM[603][AwayZ] 143
 	set TRANSFORM[603][TowardsZ] 143
 	// set statistics
-	set statistics.moved.barrel 0
-	set statistics.moved.crate 0
-	set statistics.moved.bench 0
-	set statistics.chests 0
-	set statistics.interact.door 0
-	set statistics.interact.lantern 0
-	set statistics.interact.computer 0
-	set statistics.interact.flowers 0
+	set statistics.moved.barrel. 0
+	set statistics.moved.crate. 0
+	set statistics.moved.bench. 0
+	set statistics.chests. 0
+	set statistics.interact.door. 0
+	set statistics.interact.lantern. 0
+	set statistics.interact.computer. 0
+	set statistics.interact.flowers. 0
 	// set help texts
 	set HELP.ICON &r(&fi&r)&7
 	set HELP.GENERIC.MOVE This type of block is movable. Right click to push, left click to pull.
@@ -95,6 +95,7 @@ include os/bravelycowering+lib
 	call #Item:define|IMPORTANT_TEST_ITEM!\\This seems kind of important...
 	call #Item:define|CHEST_LID
 	call #Item:define|EGG!
+	call #Item:setsaving|true
 	// setup level permissions
 	set l_lvlname |{LevelName}
 	set l_playername |@p
@@ -145,12 +146,12 @@ quit
 	else set coinword coins
 	msg &uYou have &f{coins.}&6 imaginary {coinword}&u.
 	msg &uHere's some stats:
-	msg &u  - Computers read:&a {statistics.interact.computer}
-	msg &u  - Barrels rolled:&a {statistics.moved.barrel}
-	msg &u  - Crates moved:&a {statistics.moved.crate}
-	msg &u  - Benches misplaced:&a {statistics.moved.bench}
-	msg &u  - Chests discovered:&a {statistics.chests}
-	msg &u  - Doors knocked:&a {statistics.interact.door}
+	msg &u  - Computers read:&a {statistics.interact.computer.}
+	msg &u  - Barrels rolled:&a {statistics.moved.barrel.}
+	msg &u  - Crates moved:&a {statistics.moved.crate.}
+	msg &u  - Benches misplaced:&a {statistics.moved.bench.}
+	msg &u  - Chests discovered:&a {statistics.chests.}
+	msg &u  - Doors knocked:&a {statistics.interact.door.}
 quit
 
 #onClick
@@ -185,7 +186,7 @@ quit
 		// dont re-open chest if already opened
 		if chest_{coords[0]}_{coords[1]}_{coords[2]} quit
 		// open chest
-		setadd statistics.chests 1
+		setadd statistics.chests. 1
 		set chest_{coords[0]}_{coords[1]}_{coords[2]} true
 		tempblock 624 {coords}
 		setrandrange variant 2 13
@@ -236,7 +237,7 @@ quit
 
 #onClickBlock[762]
 	cs pos {click.coords} computercalculatefinish
-	setadd statistics.interact.computer 1
+	setadd statistics.interact.computer. 1
 	cmd msgme &fThe computer says:&u jokerdril
 	jump #showStats
 quit
@@ -244,13 +245,13 @@ quit
 #onClickBlock[656]
 	placeblock 759 {click.coords}
 	cs pos {click.coords} click:choose(3):volume(0.5)
-	setadd statistics.interact.lantern 1
+	setadd statistics.interact.lantern. 1
 quit
 
 #onClickBlock[759]
 	placeblock 656 {click.coords}
 	cs pos {click.coords} click:choose(3):pitch(1.5):volume(0.5)
-	setadd statistics.interact.lantern 1
+	setadd statistics.interact.lantern. 1
 quit
 
 #onClickBlock[755]
@@ -275,7 +276,7 @@ quit
 #onClickBlock[760]
 #onClickBlock[761]
 	localcs pos {click.coords} knocking
-	setadd statistics.interact.door 1
+	setadd statistics.interact.door. 1
 quit
 
 #onClickBlock[96]
@@ -287,7 +288,7 @@ quit
 quit
 
 #flowermonologue
-	if flowertalkprogress|=|12 setadd statistics.interact.flowers 1
+	if flowertalkprogress|=|12 setadd statistics.interact.flowers. 1
 	msg &fThe flowers say: &k{FLOWERTALK[{flowertalkprogress}]}
 	setadd flowertalkprogress 1
 	if flowertalkprogress|>=|FLOWERTALK.Length setsub flowertalkprogress 1
@@ -365,5 +366,5 @@ jump #tryMove|{runArg1}|{runArg2}|{moveto[0]} {moveto[1]} {moveto[2]}
 	ifnot label #MOVABLE[{clickedID}] quit
 	placeblock {movetoID} {runArg2}
 	placeblock {myID} {runArg3}
-	ifnot MOVESTAT[{myID}]|=|"" setadd statistics.moved.{MOVESTAT[{myID}]} 1
+	ifnot MOVESTAT[{myID}]|=|"" setadd statistics.moved..{MOVESTAT[{myID}]} 1
 quit
