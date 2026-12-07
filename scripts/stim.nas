@@ -33,11 +33,11 @@ quit
 #onClick:603
 	setrandlist l_step stepleft|stepright
 	cs pos {click.coords} wood {l_step}:volume(2)
-jump #Push.Click
+jump #Push.click
 
 #onClick:605
 #onClick:606
 #onClick:607
 	setrandlist l_step stepleft|stepright
 	cs pos {click.coords} solidmetal {l_step}:volume(2)
-jump #Push.Click
+jump #Push.click
