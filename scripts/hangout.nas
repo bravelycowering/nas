@@ -67,14 +67,14 @@ include os/bravelycowering+lib
 	set TRANSFORM[603][AwayZ] 143
 	set TRANSFORM[603][TowardsZ] 143
 	// set statistics
-	set statistics.moved.barrel. 0
-	set statistics.moved.crate. 0
-	set statistics.moved.bench. 0
-	set statistics.chests. 0
-	set statistics.interact.door. 0
-	set statistics.interact.lantern. 0
-	set statistics.interact.computer. 0
-	set statistics.interact.flowers. 0
+	if statistics.moved.barrel.|=|"" set statistics.moved.barrel. 0
+	if statistics.moved.crate.|=|"" set statistics.moved.crate. 0
+	if statistics.moved.bench.|=|"" set statistics.moved.bench. 0
+	if statistics.chests.|=|"" set statistics.chests. 0
+	if statistics.interact.door.|=|"" set statistics.interact.door. 0
+	if statistics.interact.lantern.|=|"" set statistics.interact.lantern. 0
+	if statistics.interact.computer.|=|"" set statistics.interact.computer. 0
+	if statistics.interact.flowers.|=|"" set statistics.interact.flowers. 0
 	// set help texts
 	set HELP.ICON &r(&fi&r)&7
 	set HELP.GENERIC.MOVE This type of block is movable. Right click to push, left click to pull.
