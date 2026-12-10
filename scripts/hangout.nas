@@ -430,10 +430,13 @@ quit
 	setdirvector l_dx l_dy l_dz {PlayerYaw} {PlayerPitch}
 	setrandrangedecimal l_r -0.5 0.5
 	setadd l_dx l_r
+	if l_dx|has|"E" set l_dx 0
 	setrandrangedecimal l_r -0.5 0.5
 	setadd l_dy l_r
+	if l_dy|has|"E" set l_dy 0
 	setrandrangedecimal l_r -0.5 0.5
 	setadd l_dz l_r
+	if l_dz|has|"E" set l_dz 0
 	setsplit PlayerCoordsDecimal " "
 	setadd PlayerCoordsDecimal[1] 1
 	setrandrangedecimal l_r -0.1 0.1
