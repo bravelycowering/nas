@@ -383,8 +383,9 @@ quit
 	else msg &7You found an item: {Item:definitions[{l_id}].cname}&7!
 	ifnot Item:itemsCmdTip|=|"" msg &7Check what items you have with &a{Item:itemsCmdTip}&7.
 	ifnot Item:items{Item:saveDot}|has|l_item set Item:items{Item:saveDot} {Item:items{Item:saveDot}}{l_item}
-	if Item:inventory call #Item:_updateinv
-quit
+	ifnot Item:inventory quit
+	ifnot Item:definitions[{l_id}].block|=|"" cmd holdsilent {Item:definitions[{l_id}].block}
+jump #Item:_updateinv
 
 // call #Item:givesilent|{ID}
 // tries to give the provided item to the player
@@ -394,8 +395,8 @@ quit
 	ifnot Item:definitions[{l_id}] error Invalid item ID "{l_id}"
 	set l_item ;{l_id};
 	ifnot Item:items{Item:saveDot}|has|l_item set Item:items{Item:saveDot} {Item:items{Item:saveDot}}{l_item}
-	if Item:inventory call #Item:_updateinv
-quit
+	ifnot Item:inventory quit
+jump #Item:_updateinv
 
 // call #Item:take|{ID}
 // tries to take the provided item from the player
@@ -411,8 +412,8 @@ quit
 	if Item:items{Item:saveDot}.Length|>|1 set Item:items{Item:saveDot} {Item:items{Item:saveDot}[0]}{Item:items{Item:saveDot}[1]}
 	else set Item:items{Item:saveDot} {Item:items{Item:saveDot}[0]}
 	if Item:items{Item:saveDot}.Length|=|0 set Item:items{Item:saveDot}
-	if Item:inventory call #Item:_updateinv
-quit
+	ifnot Item:inventory quit
+jump #Item:_updateinv
 
 // call #Item:takesilent|{ID}
 // tries to take the provided item from the player
@@ -427,8 +428,8 @@ quit
 	if Item:items{Item:saveDot}.Length|>|1 set Item:items{Item:saveDot} {Item:items{Item:saveDot}[0]}{Item:items{Item:saveDot}[1]}
 	else set Item:items{Item:saveDot} {Item:items{Item:saveDot}[0]}
 	if Item:items{Item:saveDot}.Length|=|0 set Item:items{Item:saveDot}
-	if Item:inventory call #Item:_updateinv
-quit
+	ifnot Item:inventory quit
+jump #Item:_updateinv
 
 // call #Item:items
 // displays a list of all items the player has, similar to /items
@@ -500,8 +501,8 @@ quit
 	if Item:items{Item:saveDot}.Length|>|1 set Item:items{Item:saveDot} {Item:items{Item:saveDot}[0]}{Item:items{Item:saveDot}[1]}
 	else set Item:items{Item:saveDot} {Item:items{Item:saveDot}[0]}
 	if Item:items{Item:saveDot}.Length|=|0 set Item:items{Item:saveDot}
-	if Item:inventory call #Item:_updateinv
-quit
+	ifnot Item:inventory quit
+jump #Item:_updateinv
 #Item:drop._notallowed
 	msg &7You couldn't bring yourself to drop the {Item:definitions[{l_id}].cname}&7...
 quit
