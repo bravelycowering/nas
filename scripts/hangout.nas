@@ -119,8 +119,8 @@ quit
 quit
 
 #dialogue
+	if Dialogue[{runArg1}]|=|"" error Unknown dialogue '{runArg1}'
 	tempblock 0 {MBCoords}
-	ifnot Dialogue[{runArg1}] error Unknown dialogue '{runArg1}'
 	setadd Dialogue[{runArg1}].index 1
 	setblockmessage l_msg {Dialogue[{runArg1}]} 0 {Dialogue[{runArg1}].index}
 	if l_msg|=|"" setsub Dialogue[{runArg1}].index 1
