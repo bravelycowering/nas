@@ -438,5 +438,5 @@ quit
 	setmul l_dx -1
 	setmul l_dy -1
 	setmul l_dz -1
-	effect {runArg1}precise {PlayerCoordsDecimal[0]} {PlayerCoordsDecimal[1]} {PlayerCoordsDecimal[2]} {l_dx} {l_dy} {l_dz}
+	effect {runArg1}precise {PlayerCoordsDecimal[0]} {PlayerCoordsDecimal[1]} {PlayerCoordsDecimal[2]} {l_dx} {l_dy} {l_dz} true
 quit
