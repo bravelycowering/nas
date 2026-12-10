@@ -93,10 +93,11 @@ include os/bravelycowering+lib
 	set Item:dropCmdTip /in drop
 	call #Item:define|TEST_ITEM\\Looks like some kind of small white dog.
 	call #Item:define|IMPORTANT_TEST_ITEM!\\This seems kind of important...
-	call #Item:define|PARTY_POPPER\\A reusable confetti launcher. Somehow there's always more confetti...
-	call #Item:define|CHEST_LID\\The lid of a chest, ripped right off the hinges.
-	call #Item:define|EGG!
+	call #Item:define|PARTY_POPPER:PartyPopper\\A reusable confetti launcher. Somehow there's always more confetti...
+	call #Item:define|CHEST_LID:ChestLid\\The lid of a chest, ripped right off the hinges.
+	call #Item:define|EGG!:Egg
 	call #Item:setsaving|true
+	call #Item:setinventory|true
 	// setup inventory order
 	inventory clear
 	inventory order ChestLid 1
@@ -109,6 +110,8 @@ include os/bravelycowering+lib
 	else set manager false
 	if manager msg &aYou've been detected as the owner of this OS map!
 quit
+
+#inventory
 
 #dialogue
 	effect white {MBCoords} 0 0 0

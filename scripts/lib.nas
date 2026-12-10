@@ -277,6 +277,15 @@ quit
 	else set Item:saveDot
 quit
 
+// call #Item:setinventory|{shouldUseInventory}
+// sets whether or not to modify the player inventory based on what items
+// they have
+#Item:setinventory
+	set Item:inventory {runArg1}
+	if Item:inventory jump #Item:_updateinv
+	ifnot Item:inventory inventory reset
+quit
+
 // call #Item:define|{definition}
 // syntax for item definition is as follows
 // 1. The first thing in the definition MUST be the item ID, comprised
@@ -295,8 +304,11 @@ quit
 #Item:define
 	set l_args {runArg1}
 	set l_args[1]
+	set l_args[0][1]
 	setsplit l_args \\
-	set l_id {l_args[0]}
+	setsplit l_args[0] :
+	set l_id {l_args[0][0]}
+	set l_block {l_args[0][1]}
 	set l_flavor {l_args[1]}
 	ifnot Item:setup call #Item:setup
 	// verify valid id and generate item name
@@ -324,6 +336,7 @@ quit
 	set Item:definitions[{l_id}].important false
 	#Item:define._finishsetup
 	set Item:definitions[{l_id}].name {l_name}
+	set Item:definitions[{l_id}].block {l_block}
 	if l_flavor|=|"" set Item:definitions[{l_id}].cname &a{l_name}
 	else set Item:definitions[{l_id}].cname &6{l_name}
 	ifnot l_flavor|=|"" set Item:definitions[{l_id}].flavor {l_flavor}
@@ -370,6 +383,7 @@ quit
 	else msg &7You found an item: {Item:definitions[{l_id}].cname}&7!
 	ifnot Item:itemsCmdTip|=|"" msg &7Check what items you have with &a{Item:itemsCmdTip}&7.
 	ifnot Item:items{Item:saveDot}|has|l_item set Item:items{Item:saveDot} {Item:items{Item:saveDot}}{l_item}
+	if Item:inventory call #Item:_updateinv
 quit
 
 // call #Item:givesilent|{ID}
@@ -380,6 +394,7 @@ quit
 	ifnot Item:definitions[{l_id}] error Invalid item ID "{l_id}"
 	set l_item ;{l_id};
 	ifnot Item:items{Item:saveDot}|has|l_item set Item:items{Item:saveDot} {Item:items{Item:saveDot}}{l_item}
+	if Item:inventory call #Item:_updateinv
 quit
 
 // call #Item:take|{ID}
@@ -396,6 +411,7 @@ quit
 	if Item:items{Item:saveDot}.Length|>|1 set Item:items{Item:saveDot} {Item:items{Item:saveDot}[0]}{Item:items{Item:saveDot}[1]}
 	else set Item:items{Item:saveDot} {Item:items{Item:saveDot}[0]}
 	if Item:items{Item:saveDot}.Length|=|0 set Item:items{Item:saveDot}
+	if Item:inventory call #Item:_updateinv
 quit
 
 // call #Item:takesilent|{ID}
@@ -411,6 +427,7 @@ quit
 	if Item:items{Item:saveDot}.Length|>|1 set Item:items{Item:saveDot} {Item:items{Item:saveDot}[0]}{Item:items{Item:saveDot}[1]}
 	else set Item:items{Item:saveDot} {Item:items{Item:saveDot}[0]}
 	if Item:items{Item:saveDot}.Length|=|0 set Item:items{Item:saveDot}
+	if Item:inventory call #Item:_updateinv
 quit
 
 // call #Item:items
@@ -483,6 +500,7 @@ quit
 	if Item:items{Item:saveDot}.Length|>|1 set Item:items{Item:saveDot} {Item:items{Item:saveDot}[0]}{Item:items{Item:saveDot}[1]}
 	else set Item:items{Item:saveDot} {Item:items{Item:saveDot}[0]}
 	if Item:items{Item:saveDot}.Length|=|0 set Item:items{Item:saveDot}
+	if Item:inventory call #Item:_updateinv
 quit
 #Item:drop._notallowed
 	msg &7You couldn't bring yourself to drop the {Item:definitions[{l_id}].cname}&7...
@@ -490,6 +508,22 @@ quit
 
 #Item:_donthave
 	msg &cYou dont have any item called "{l_id}".
+quit
+
+#Item:_updateinv
+	inventory clear
+	setsplit Item:items{Item:saveDot} ;
+	set l_i 0
+	set l_order 1
+	#Item:_updateinv._loop
+		ifnot Item:definitions[{Item:items{Item:saveDot}[{l_i}]}] jump #Item:_updateinv._loop_skip
+		set l_block {Item:definitions[{Item:items{Item:saveDot}[{l_i}]}].block}
+		if l_block|=|"" jump #Item:_updateinv._loop_skip
+		inventory order {l_block} {l_order}
+		setadd l_order 1
+		#Item:_updateinv._loop_skip
+		setadd l_i 1
+	if l_i|<|Item:items{Item:saveDot}.Length jump #Item:_updateinv._loop
 quit
 
 ////////////////////////////////////////////////////////////////
