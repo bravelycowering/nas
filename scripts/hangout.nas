@@ -105,6 +105,7 @@ include os/bravelycowering+lib
 quit
 
 #dialogue
+	effect white {MBCoords} 0 0 0
 	placeblock 0 127 0 127
 	placeblock {runArg1} 127 0 127
 	setblockid l_did 127 0 127
