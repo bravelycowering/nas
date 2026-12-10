@@ -420,20 +420,23 @@ quit
 	setdirvector l_dx l_dy l_dz {PlayerYaw} {PlayerPitch}
 	setrandrangedecimal l_r -0.5 0.5
 	setadd l_dx l_r
-	setmul l_dx -1
 	setrandrangedecimal l_r -0.5 0.5
 	setadd l_dy l_r
-	setmul l_dy -1
 	setrandrangedecimal l_r -0.5 0.5
 	setadd l_dz l_r
-	setmul l_dz -1
 	setsplit PlayerCoordsDecimal " "
 	setadd PlayerCoordsDecimal[1] 1
 	setrandrangedecimal l_r -0.1 0.1
 	setadd PlayerCoordsDecimal[0] l_r
+	setadd PlayerCoordsDecimal[0] l_dx
 	setrandrangedecimal l_r -0.1 0.1
 	setadd PlayerCoordsDecimal[1] l_r
+	setadd PlayerCoordsDecimal[1] l_dy
 	setrandrangedecimal l_r -0.1 0.1
 	setadd PlayerCoordsDecimal[2] l_r
+	setadd PlayerCoordsDecimal[2] l_dz
+	setmul l_dx -1
+	setmul l_dy -1
+	setmul l_dz -1
 	effect {runArg1}precise {PlayerCoordsDecimal[0]} {PlayerCoordsDecimal[1]} {PlayerCoordsDecimal[2]} {l_dx} {l_dy} {l_dz}
 quit
