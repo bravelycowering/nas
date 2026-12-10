@@ -418,14 +418,17 @@ quit
 
 #partypopper.particle
 	setdirvector l_dx l_dy l_dz {PlayerYaw} {PlayerPitch}
-	setrandrangedecimal l_r -0.1 0.1
+	setrandrangedecimal l_r -0.5 0.5
 	setadd l_dx l_r
-	setrandrangedecimal l_r -0.1 0.1
+	setmul l_dx -1
+	setrandrangedecimal l_r -0.5 0.5
 	setadd l_dy l_r
-	setrandrangedecimal l_r -0.1 0.1
+	setmul l_dy -1
+	setrandrangedecimal l_r -0.5 0.5
 	setadd l_dz l_r
+	setmul l_dz -1
 	setsplit PlayerCoordsDecimal " "
-	setadd PlayerCoordsDecimal[1] 1.5
+	setadd PlayerCoordsDecimal[1] 1
 	setrandrangedecimal l_r -0.1 0.1
 	setadd PlayerCoordsDecimal[0] l_r
 	setrandrangedecimal l_r -0.1 0.1
