@@ -125,7 +125,9 @@ quit
 	if l_msg|=|"" setsub Dialogue[{l_did}].index[{runArg2}] 1
 	set l_msgindex 0
 	#dialogue.loop
+		setblockid l_id {l_idx} {l_msgindex} {Dialogue[{l_did}].index[{runArg2}]}
 		setblockmessage l_msg {l_idx} {l_msgindex} {Dialogue[{l_did}].index[{runArg2}]}
+		if l_id|=|0 set l_msg
 		if l_msg|=|"" jump #dialogue.loop.break
 		msg {l_msg}
 		delay msgDelay
