@@ -121,12 +121,14 @@ quit
 #dialogue
 	if Dialogue[{runArg1}]|=|"" error Unknown dialogue '{runArg1}'
 	tempblock 0 {MBCoords}
-	setadd Dialogue[{runArg1}].index 1
-	setblockmessage l_msg {Dialogue[{runArg1}]} 0 {Dialogue[{runArg1}].index}
-	if l_msg|=|"" setsub Dialogue[{runArg1}].index 1
+	setadd Dialogue[{runArg1}].index[{runArg2}] 1
+	setblockmessage l_msg {Dialogue[{runArg1}]} 0 {Dialogue[{runArg1}].index[{runArg2}]}
+	setblockid l_id {Dialogue[{runArg1}]} 0 {Dialogue[{runArg1}].index[{runArg2}]}
+	if l_id|=|0 set l_msg
+	if l_msg|=|"" setsub Dialogue[{runArg1}].index[{runArg2}] 1
 	set l_msgindex 0
 	#dialogue.loop
-		setblockmessage l_msg {Dialogue[{runArg1}]} {l_msgindex} {Dialogue[{runArg1}].index}
+		setblockmessage l_msg {Dialogue[{runArg1}]} {l_msgindex} {Dialogue[{runArg1}].index[{runArg2}]}
 		if l_msg|=|"" jump #dialogue.loop.break
 		msg {l_msg}
 		delay msgDelay
