@@ -96,8 +96,6 @@ include os/bravelycowering+lib
 	call #Item:define|CHEST_LID
 	call #Item:define|EGG!
 	call #Item:setsaving|true
-	// setup dialogue system
-	call #cacheDialogue
 	// setup level permissions
 	set l_lvlname |{LevelName}
 	set l_playername |@p
@@ -106,29 +104,28 @@ include os/bravelycowering+lib
 	if manager msg &aYou've been detected as the owner of this OS map!
 quit
 
-#cacheDialogue
-	set l_i 0
-	#cacheDialogue.loop
-		setblockid l_id {l_i} 0 0
-		if l_id|<=|0 quit
-		if l_id|>=|768 quit
-		setblockmessage l_msg {l_i} 0 0
-		ifnot l_msg|=|"" set Dialogue[{l_msg}] {l_i}
-		setadd l_i 1
-	jump #cacheDialogue.loop
-quit
-
 #dialogue
-	if Dialogue[{runArg1}]|=|"" error Unknown dialogue '{runArg1}'
+	placeblock 0 127 0 127
+	placeblock {runArg1} 127 0 127
+	setblockid l_did 127 0 127
+	if l_did|=|0 quit
+	set l_idx -1
+	#dialogue.findloop
+		setadd l_idx 1
+		setblockid l_id {l_idx} 0 0
+		if l_idx|>=|LevelX error no dialogue found for "{runArg1}"
+		if l_id|=|l_did jump #dialogue.findloop.end
+	jump #dialogue.findloop
+	#dialogue.findloop.end
 	tempblock 0 {MBCoords}
-	setadd Dialogue[{runArg1}].index[{runArg2}] 1
-	setblockmessage l_msg {Dialogue[{runArg1}]} 0 {Dialogue[{runArg1}].index[{runArg2}]}
-	setblockid l_id {Dialogue[{runArg1}]} 0 {Dialogue[{runArg1}].index[{runArg2}]}
+	setadd Dialogue[{l_did}].index[{runArg2}] 1
+	setblockmessage l_msg {l_idx} 0 {Dialogue[{l_did}].index[{runArg2}]}
+	setblockid l_id {l_idx} 0 {Dialogue[{l_did}].index[{runArg2}]}
 	if l_id|=|0 set l_msg
-	if l_msg|=|"" setsub Dialogue[{runArg1}].index[{runArg2}] 1
+	if l_msg|=|"" setsub Dialogue[{l_did}].index[{runArg2}] 1
 	set l_msgindex 0
 	#dialogue.loop
-		setblockmessage l_msg {Dialogue[{runArg1}]} {l_msgindex} {Dialogue[{runArg1}].index[{runArg2}]}
+		setblockmessage l_msg {l_idx} {l_msgindex} {Dialogue[{l_did}].index[{runArg2}]}
 		if l_msg|=|"" jump #dialogue.loop.break
 		msg {l_msg}
 		delay msgDelay
