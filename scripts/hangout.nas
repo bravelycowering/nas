@@ -96,6 +96,11 @@ include os/bravelycowering+lib
 	call #Item:define|CHEST_LID
 	call #Item:define|EGG!
 	call #Item:setsaving|true
+	// setup inventory order
+	inventory clear
+	inventory order ChestLid 1
+	inventory order Key 2
+	inventory order PartyPopper 3
 	// setup level permissions
 	set l_lvlname |{LevelName}
 	set l_playername |@p
@@ -154,6 +159,10 @@ quit
 			show {runArg2}
 			quit
 		#input._endshow
+		ifnot runArg1|=|"inv" jump #input._endinv
+			inventory {runArg2}
+			quit
+		#input._endinv
 		ifnot runArg1|=|"*" jump #input._endshowall
 			show every single package
 			quit
@@ -195,6 +204,7 @@ quit
 	setblockmessage clickedMSG {click.coords}
 	ifnot clickedMSG|=|"" quit
 	if label #onClickBlock[{clickedID}] jump #onClickBlock[{clickedID}]
+	if label #onClickHeld[{PlayerHeldBlock}] jump #onClickHeld[{PlayerHeldBlock}]
 jump #on{click.button}Click
 
 // chests
@@ -405,7 +415,7 @@ jump #tryMove|{runArg1}|{runArg2}|{moveto[0]} {moveto[1]} {moveto[2]}
 	ifnot MOVESTAT[{myID}]|=|"" setadd statistics.moved.{MOVESTAT[{myID}]}. 1
 quit
 
-#partypopper
+#onClickHeld[747]
 	setrandrange l_duration 30 50
 	localcs me bigpartyblower:cut(.3)bigpartyblower:skip(1.{l_duration})
 	call #partypopper.particle|red
