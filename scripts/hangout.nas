@@ -404,3 +404,33 @@ jump #tryMove|{runArg1}|{runArg2}|{moveto[0]} {moveto[1]} {moveto[2]}
 	placeblock {myID} {runArg3}
 	ifnot MOVESTAT[{myID}]|=|"" setadd statistics.moved.{MOVESTAT[{myID}]}. 1
 quit
+
+#partypopper
+	setrandrange l_duration 30 50
+	localcs me bigpartyblower:cut(.3)bigpartyblower:skip(1.{l_duration})
+	call #partypopper.particle|red
+	call #partypopper.particle|orange
+	call #partypopper.particle|green
+	call #partypopper.particle|blue
+	call #partypopper.particle|purple
+	call #partypopper.particle|white
+quit
+
+#partypopper.particle
+	setdirvector l_dx l_dy l_dz {PlayerYaw} {PlayerPitch}
+	setrandrangedecimal l_r -0.1 0.1
+	setadd l_dx l_r
+	setrandrangedecimal l_r -0.1 0.1
+	setadd l_dy l_r
+	setrandrangedecimal l_r -0.1 0.1
+	setadd l_dz l_r
+	setsplit PlayerCoordsDecimal " "
+	setadd PlayerCoordsDecimal[1] 1.5
+	setrandrangedecimal l_r -0.1 0.1
+	setadd PlayerCoordsDecimal[0] l_r
+	setrandrangedecimal l_r -0.1 0.1
+	setadd PlayerCoordsDecimal[1] l_r
+	setrandrangedecimal l_r -0.1 0.1
+	setadd PlayerCoordsDecimal[2] l_r
+	effect {runArg1}precise {PlayerCoordsDecimal[0]} {PlayerCoordsDecimal[1]} {PlayerCoordsDecimal[2]} {l_dx} {l_dy} {l_dz}
+quit
