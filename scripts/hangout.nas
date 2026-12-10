@@ -98,11 +98,6 @@ include os/bravelycowering+lib
 	call #Item:define|EGG!:Egg
 	call #Item:setsaving|true
 	call #Item:setinventory|true
-	// setup inventory order
-	inventory clear
-	inventory order ChestLid 1
-	inventory order Key 2
-	inventory order PartyPopper 3
 	// setup level permissions
 	set l_lvlname |{LevelName}
 	set l_playername |@p
@@ -110,8 +105,6 @@ include os/bravelycowering+lib
 	else set manager false
 	if manager msg &aYou've been detected as the owner of this OS map!
 quit
-
-#inventory
 
 #dialogue
 	effect white {MBCoords} 0 0 0
