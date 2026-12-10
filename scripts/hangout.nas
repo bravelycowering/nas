@@ -96,12 +96,45 @@ include os/bravelycowering+lib
 	call #Item:define|CHEST_LID
 	call #Item:define|EGG!
 	call #Item:setsaving|true
+	// setup dialogue system
+	call #cacheDialogue
 	// setup level permissions
 	set l_lvlname |{LevelName}
 	set l_playername |@p
 	if l_lvlname|has|l_playername set manager true
 	else set manager false
 	if manager msg &aYou've been detected as the owner of this OS map!
+quit
+
+#cacheDialogue
+	set l_i 0
+	#cacheDialogue.loop
+		setblockid l_id {l_i} 0 0
+		if l_id|<=|0 quit
+		if l_id|>=|768 quit
+		setblockmessage l_msg {l_i} 0 0
+		ifnot l_msg|=|"" set Dialogue[{l_msg}] {l_i}
+		setadd l_i 1
+	jump #cacheDialogue.loop
+quit
+
+#dialogue
+	tempblock 0 {MBCoords}
+	ifnot Dialogue[{runArg1}] error Unknown dialogue '{runArg1}'
+	setadd Dialogue[{runArg1}].index 1
+	setblockmessage l_msg {Dialogue[{runArg1}]} 0 {Dialogue[{runArg1}].index}
+	if l_msg|=|"" setsub Dialogue[{runArg1}].index 1
+	set l_msgindex 0
+	#dialogue.loop
+		setblockmessage l_msg {Dialogue[{runArg1}]} {l_msgindex} {Dialogue[{runArg1}].index}
+		if l_msg|=|"" jump #dialogue.loop.break
+		msg {l_msg}
+		delay msgDelay
+		setadd l_msgindex 1
+	jump #dialogue.loop
+	#dialogue.loop.break
+	setblockid l_id {MBCoords}
+	tempblock {l_id} {MBCoords}
 quit
 
 #input
