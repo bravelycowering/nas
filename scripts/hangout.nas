@@ -104,6 +104,7 @@ include os/bravelycowering+lib
 	if l_lvlname|has|l_playername set manager true
 	else set manager false
 	if manager msg &aYou've been detected as the owner of this OS map!
+	reach 5
 quit
 
 #dialogue
@@ -197,11 +198,11 @@ quit
 
 #onClick
 	setblockid clickedID {click.coords}
-	if click.button|=|"Middle" jump #onMiddleClick
 	setblockmessage clickedMSG {click.coords}
 	ifnot clickedMSG|=|"" quit
-	if label #onClickBlock[{clickedID}] jump #onClickBlock[{clickedID}]
+	if click.button|=|"Middle" jump #onMiddleClick
 	if label #onClickHeld[{PlayerHeldBlock}] jump #onClickHeld[{PlayerHeldBlock}]
+	if label #onClickBlock[{clickedID}] jump #onClickBlock[{clickedID}]
 jump #on{click.button}Click
 
 // chests
