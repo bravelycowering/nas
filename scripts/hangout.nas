@@ -199,7 +199,9 @@ quit
 #onClick
 	setblockid clickedID {click.coords}
 	setblockmessage clickedMSG {click.coords}
+	if clickedMSG|has|"/nothing2" jump #onClick.nothing2skip
 	ifnot clickedMSG|=|"" quit
+	#onClick.nothing2skip
 	if click.button|=|"Middle" jump #onMiddleClick
 	if label #onClickHeld[{PlayerHeldBlock}] jump #onClickHeld[{PlayerHeldBlock}]
 	if label #onClickBlock[{clickedID}] jump #onClickBlock[{clickedID}]
@@ -211,12 +213,14 @@ jump #on{click.button}Click
 #onClickBlock[218]
 #onClickBlock[219]
 	set coords {click.coords}
-jump #chest.preCoorded|{DEFAULTREWARD}
+	ifnot clickedMSG|has|"/nothing2" jump #chest.preCoorded|{DEFAULTREWARD}
+	setsplit clickedMsg " "
+jump #chest.preCoorded|{clickedMSG[1]}
 
 #setChestReward
 	setblockid myID {coords}
 	if $reward|=|DEFAULTREWARD placemessageblock {myID} {coords}
-	else placemessageblock {myID} {coords} /oss #chest|{$reward}
+	else placemessageblock {myID} {coords} /nothing2 {$reward}
 	set $reward
 quit
 
