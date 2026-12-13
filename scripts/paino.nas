@@ -41,14 +41,14 @@ quit
 
 #place
 	// piano base
-	setsplit {MBCoords} " "
+	setsplit MBCoords " "
 	cmd z 61
 	cmd m {MBCoords}
 	setadd MBCoords[0] 6
 	setsub MBCoords[2] 2
 	cmd m {MBCoords[0]} {MBCoords[1]} {MBCoords[2]}
 	// c# and d#
-	setsplit {MBCoords} " "
+	setsplit MBCoords " "
 	cmd z 546
 	setadd MBCoords[0] 1
 	setsub MBCoords[2] 1
@@ -57,7 +57,7 @@ quit
 	setsub MBCoords[2] 2
 	cmd m {MBCoords[0]} {MBCoords[1]} {MBCoords[2]}
 	// other black notes
-	setsplit {MBCoords} " "
+	setsplit MBCoords " "
 	cmd z 547
 	setadd MBCoords[0] 3
 	setsub MBCoords[2] 1
@@ -66,78 +66,78 @@ quit
 	setsub MBCoords[2] 2
 	cmd m {MBCoords[0]} {MBCoords[1]} {MBCoords[2]}
 	// white ids
-	setsplit {MBCoords} " "
-	setsub {MBCoords[1]} 1
+	setsplit MBCoords " "
+	setsub MBCoords[1] 1
 	set l_note {runArg1}
 	setmul l_note 12
 
 	placeblock {l_note} {MBCoords[0]} {MBCoords[1]} {MBCoords[2]}
 
-	setadd {MBCoords[0]} 1
+	setadd MBCoords[0] 1
 	setadd l_note 2
 	placeblock {l_note} {MBCoords[0]} {MBCoords[1]} {MBCoords[2]}
 
-	setadd {MBCoords[0]} 1
+	setadd MBCoords[0] 1
 	setadd l_note 2
 	placeblock {l_note} {MBCoords[0]} {MBCoords[1]} {MBCoords[2]}
 
-	setadd {MBCoords[0]} 1
+	setadd MBCoords[0] 1
 	setadd l_note 1
 	placeblock {l_note} {MBCoords[0]} {MBCoords[1]} {MBCoords[2]}
 
-	setadd {MBCoords[0]} 1
+	setadd MBCoords[0] 1
 	setadd l_note 2
 	placeblock {l_note} {MBCoords[0]} {MBCoords[1]} {MBCoords[2]}
 
-	setadd {MBCoords[0]} 1
+	setadd MBCoords[0] 1
 	setadd l_note 2
 	placeblock {l_note} {MBCoords[0]} {MBCoords[1]} {MBCoords[2]}
 
-	setadd {MBCoords[0]} 1
+	setadd MBCoords[0] 1
 	setadd l_note 2
 	placeblock {l_note} {MBCoords[0]} {MBCoords[1]} {MBCoords[2]}
 
 	// black ids
-	setsplit {MBCoords} " "
-	setsub {MBCoords[1]} 2
+	setsplit MBCoords " "
+	setsub MBCoords[1] 2
 	set l_note {runArg1}
 	setmul l_note 12
 
-	setadd {MBCoords[0]} 1
+	setadd MBCoords[0] 1
 	setadd l_note 1
 	placeblock {l_note} {MBCoords[0]} {MBCoords[1]} {MBCoords[2]}
 
-	setadd {MBCoords[0]} 1
+	setadd MBCoords[0] 1
 	setadd l_note 2
 	placeblock {l_note} {MBCoords[0]} {MBCoords[1]} {MBCoords[2]}
 
-	setadd {MBCoords[0]} 1
+	setadd MBCoords[0] 1
 	setadd l_note 3
 	placeblock {l_note} {MBCoords[0]} {MBCoords[1]} {MBCoords[2]}
 
-	setadd {MBCoords[0]} 1
+	setadd MBCoords[0] 1
 	setadd l_note 2
 	placeblock {l_note} {MBCoords[0]} {MBCoords[1]} {MBCoords[2]}
 
-	setadd {MBCoords[0]} 1
+	setadd MBCoords[0] 1
 	setadd l_note 2
 	placeblock {l_note} {MBCoords[0]} {MBCoords[1]} {MBCoords[2]}
 
 	// copy data
-	setsplit {MBCoords} " "
-	setsub {MBCoords[1]} 1
+	setsplit MBCoords " "
+	setsub MBCoords[1] 1
 	cmd c
 	cmd m {MBCoords[0]} {MBCoords[1]} {MBCoords[2]}
-	setsub {MBCoords[1]} 1
-	setadd {MBCoords[0]} 6
+	setsub MBCoords[1] 1
+	setadd MBCoords[0] 6
 	cmd m {MBCoords[0]} {MBCoords[1]} {MBCoords[2]}
 	// paste twice
-	setsplit {MBCoords} " "
-	setsub {MBCoords[1]} 1
-	setsub {MBCoords[2]} 1
+	setsplit MBCoords " "
+	setsub MBCoords[1] 1
+	setsub MBCoords[2] 1
 	cmd v
 	cmd m {MBCoords[0]} {MBCoords[1]} {MBCoords[2]}
-	setsub {MBCoords[2]} 1
+	setsub MBCoords[2] 1
 	cmd v
 	cmd m {MBCoords[0]} {MBCoords[1]} {MBCoords[2]}
 quit
