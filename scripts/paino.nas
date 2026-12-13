@@ -9,6 +9,7 @@ using no_runarg_underscore_conversion
 	setsplit NOTES |
 	set PITCH 311.127
 	set SOUND noteblock:choose(14)
+	msg &SType &a/in sound <sound>&S to set the sound the piano should play.
 quit
 
 #onClick
@@ -25,7 +26,8 @@ quit
 		msg &SSound set to &b{SOUND}
 		msg &SType &a/in sound&S to reset it.
 	#endChangeSound
-	msg do /in sound [sound]
+	msg &a/in sound <sound>
+	msg &H Sets the piano sound
 quit
 
 #onCoordChanged
