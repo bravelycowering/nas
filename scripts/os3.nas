@@ -58,7 +58,7 @@ jump #Pipes:prerun[757]
 	if screwdriver jump #Pipes:prerun[757]:try
 	cs pos {X} {Y} {Z} kde beep classic:pitch(3)
 	tempblock 740 {X} {Y} {Z}
-	delay 200
+	delay 100
 jump #Pipes:prerun[757]
 
 #Pipes:prerun[757]:try
@@ -87,7 +87,7 @@ jump #Pipes:prerun[758]
 	if screwdriver jump #Pipes:prerun[758]:try
 	cs pos {X} {Y} {Z} kde beep classic:pitch(3)
 	tempblock 741 {X} {Y} {Z}
-	delay 200
+	delay 100
 jump #Pipes:prerun[758]
 
 #Pipes:prerun[758]:try
@@ -116,7 +116,7 @@ jump #Pipes:prerun[759]
 	if screwdriver jump #Pipes:prerun[759]:try
 	cs pos {X} {Y} {Z} kde beep classic:pitch(3)
 	tempblock 742 {X} {Y} {Z}
-	delay 200
+	delay 100
 jump #Pipes:prerun[759]
 
 #Pipes:prerun[759]:try
@@ -145,7 +145,7 @@ jump #Pipes:prerun[760]
 	if screwdriver jump #Pipes:prerun[760]:try
 	cs pos {X} {Y} {Z} kde beep classic:pitch(3)
 	tempblock 743 {X} {Y} {Z}
-	delay 200
+	delay 100
 jump #Pipes:prerun[760]
 
 #Pipes:prerun[760]:try
@@ -576,6 +576,7 @@ quit
 	set keycard true
 	setrandrange variant 2 13
 	cs pos {MBCoords} wood:choose({variant}):volume(2)
+	cs pos {MBCoords} cardboard bulletimpact:choose(3)
 	tempblock 624 {MBCoords}
 	msg You found the &6ID CARD&7 and put it in your pockets.
 	cpemsg bot2 &6ID CARD
