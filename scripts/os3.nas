@@ -782,6 +782,7 @@ quit
 	set foundtreesecret true
 	tempchunk 263 69 233 263 70 233 263 69 234
 	msg You hear a faint click...
+	cs pos {MBCoords} metal solid
 quit
 
 #freeze
