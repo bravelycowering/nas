@@ -20,6 +20,7 @@ quit
 #onCoordChanged
 	setsplit MBCoords " "
 	set coords {MBCoords}
+	setsplit coords " "
 	setsub MBCoords[1] 1
 	setblockid id {MBCoords[0]} {MBCoords[1]} {MBCoords[2]}
 	if id|=|61 jump #onClick[61]
