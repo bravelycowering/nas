@@ -180,6 +180,7 @@ quit
 	if dir|=|"Z+" setsub DZ 1
 	if dir|=|"Z-" setadd DZ 1
 	effect explosionsteamsmall {X} {Y} {Z} {DX} {DY} {DZ}
+	cs pos {X} {Y} {Z} steam hiss:choose(2):skip(0.6):pitch(1.2):echo(0.2,0.8)
 quit
 
 // lamp off
@@ -307,6 +308,7 @@ jump #endofpipe
 #Pipes:gizmo[749]
 	setadd Y 1
 	setblockid id {X} {Y} {Z}
+	cs pos {X} {Y} {Z} metalgrate stepleft
 	if id|=|0 jump #place
 	if id|=|744 jump #unplace
 quit
@@ -315,6 +317,7 @@ quit
 #Pipes:gizmo[727]
 	setadd Z 1
 	setblockid id {X} {Y} {Z}
+	cs pos {X} {Y} {Z} metalgrate stepleft
 	if id|=|0 jump #place
 	if id|=|744 jump #unplace
 quit
@@ -323,6 +326,7 @@ quit
 #Pipes:gizmo[726]
 	setsub Z 1
 	setblockid id {X} {Y} {Z}
+	cs pos {X} {Y} {Z} metalgrate stepleft
 	if id|=|0 jump #place
 	if id|=|744 jump #unplace
 quit
@@ -331,6 +335,7 @@ quit
 #Pipes:gizmo[725]
 	setsub X 1
 	setblockid id {X} {Y} {Z}
+	cs pos {X} {Y} {Z} metalgrate stepleft
 	if id|=|0 jump #place
 	if id|=|744 jump #unplace
 quit
@@ -339,6 +344,7 @@ quit
 #Pipes:gizmo[724]
 	setadd X 1
 	setblockid id {X} {Y} {Z}
+	cs pos {X} {Y} {Z} metalgrate stepleft
 	if id|=|0 jump #place
 	if id|=|744 jump #unplace
 quit
@@ -526,7 +532,9 @@ quit
 	freeze
 	msg Hey, since this is the last chest in the room, why don't we celebrate before you open it.
 	delay 5000
-	cpemsg announce &cC&oO&6N&eG&aR&bA&rT&3U&9L&iA&]T&5I&dO&pN&mS&c!
+	cpemsg bigannounce &cC&oO&6N&eG&aR&bA&rT&3U&9L&iA&]T&5I&dO&pN&mS&c!
+	cs me poof
+	cs me bigpartyblower:cut(0.3)bigpartyblower:skip(1.15)
 	delay 2000
 	msg I know that it took a lot to get to this point.
 	delay 3000
