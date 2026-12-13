@@ -36,7 +36,7 @@ jump #play|{note}
 	setpow l_mul {l_octave}
 	setmul l_pitch {l_mul}
 	setdiv l_pitch {PITCH}
-	localcs pos {click.coords} noteblock:choose(14):pitch({l_pitch}
+	localcs pos {click.coords} noteblock:choose(14):pitch({l_pitch})
 quit
 
 #place
