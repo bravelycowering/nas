@@ -51,19 +51,21 @@ quit
 	setsplit MBCoords " "
 	cmd z 546
 	setadd MBCoords[0] 1
+	setadd MBCoords[1] 1
 	setsub MBCoords[2] 1
 	cmd m {MBCoords[0]} {MBCoords[1]} {MBCoords[2]}
-	setadd MBCoords[0] 2
-	setsub MBCoords[2] 2
+	setadd MBCoords[0] 1
+	setsub MBCoords[2] 1
 	cmd m {MBCoords[0]} {MBCoords[1]} {MBCoords[2]}
 	// other black notes
 	setsplit MBCoords " "
 	cmd z 547
 	setadd MBCoords[0] 3
+	setadd MBCoords[1] 1
 	setsub MBCoords[2] 1
 	cmd m {MBCoords[0]} {MBCoords[1]} {MBCoords[2]}
-	setadd MBCoords[0] 5
-	setsub MBCoords[2] 2
+	setadd MBCoords[0] 2
+	setsub MBCoords[2] 1
 	cmd m {MBCoords[0]} {MBCoords[1]} {MBCoords[2]}
 	// white ids
 	setsplit MBCoords " "
@@ -126,7 +128,7 @@ quit
 	// copy data
 	setsplit MBCoords " "
 	setsub MBCoords[1] 1
-	cmd c
+	cmd c air
 	cmd m {MBCoords[0]} {MBCoords[1]} {MBCoords[2]}
 	setsub MBCoords[1] 1
 	setadd MBCoords[0] 6
