@@ -48,6 +48,8 @@ quit
 	set triedkey true
 	ifnot allowed jump #nokeys
 	if screwdriver jump #Pipes:prerun[757]:try
+	cs pos {X} {Y} {Z} door unlock:skip(.1)
+	delay 100
 jump #Pipes:prerun[757]
 
 #Pipes:prerun[745]
@@ -77,6 +79,8 @@ quit
 	set triedkey true
 	ifnot allowed jump #nokeys
 	if screwdriver jump #Pipes:prerun[758]:try
+	cs pos {X} {Y} {Z} door unlock:skip(.1)
+	delay 100
 jump #Pipes:prerun[758]
 
 #Pipes:prerun[746]
@@ -106,6 +110,8 @@ quit
 	set triedkey true
 	ifnot allowed jump #nokeys
 	if screwdriver jump #Pipes:prerun[759]:try
+	cs pos {X} {Y} {Z} door unlock:skip(.1)
+	delay 100
 jump #Pipes:prerun[759]
 
 #Pipes:prerun[747]
@@ -135,6 +141,8 @@ quit
 	set triedkey true
 	ifnot allowed jump #nokeys
 	if screwdriver jump #Pipes:prerun[760]:try
+	cs pos {X} {Y} {Z} door unlock:skip(.1)
+	delay 100
 jump #Pipes:prerun[760]
 
 #Pipes:prerun[748]
