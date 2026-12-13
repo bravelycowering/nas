@@ -663,7 +663,6 @@ quit
 	cpemsg bot1 POCKETS: &u$0
 	cpemsg bot2 &gNOTHING
 	cpemsg bot3 &gNOTHING
-	if fun|=|"" setrandrange fun 1 100
 	set plot 0
 	set dollars 0
 	setrandrange safecode 111111 999999
@@ -678,13 +677,6 @@ quit
 	set uselessmsg2 You look inside, it's empty.
 	set uselessmsg3 Looking inside, you discover a distinct lack of anything useful.
 	set uselessmsg4 You found &u$1&7! You put it safely in your pockets.
-	// anti fun measures
-	if fun|<|40 tempblock 0 298 68 181
-	if fun|>|60 tempblock 0 220 69 187
-	if fun|<|45 tempchunk 240 65 235 248 191 242 259 65 235
-	if fun|>|50 tempchunk 240 65 235 248 191 242 259 65 235
-	// fun measures
-	if label #doFun[{fun}] jump #doFun[{fun}]
 quit
 
 #whatIsMyFun
@@ -709,6 +701,16 @@ quit
 	if PlayerZ|>|233 set onit false
 	if PlayerZ|<|231 set onit false
 	if plot|>=|1 quit
+	// setup fun value stuff
+	if fun|=|"" setrandrange fun 1 100
+	// anti fun measures
+	if fun|<|40 tempblock 0 298 68 181
+	if fun|>|60 tempblock 0 220 69 187
+	if fun|<|45 tempchunk 240 65 235 248 191 242 259 65 235
+	if fun|>|50 tempchunk 240 65 235 248 191 242 259 65 235
+	// fun measures
+	if label #doFun[{fun}] jump #doFun[{fun}]
+	// do plot
 	cs pos {MBCoords} metal solid
 	set plot 1
 	msg You hear a rumble...
