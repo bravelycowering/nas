@@ -1,5 +1,5 @@
 include os/pipestone+
-include os/backtick+21
+// include os/backtick+21
 
 // Pipes related
 #run
@@ -38,6 +38,7 @@ jump #Pipes:messageblock
 quit
 
 #Pipes:prerun[765]
+	cs pos {X} {Y} {Z} metal solid
 	setsub Y 1
 quit
 
@@ -61,8 +62,10 @@ jump #Pipes:prerun[757]
 #Pipes:prerun[757]:try
 	setrandrange success 1 5
 	effect electric {X} {Y} {Z} 0 0 0
+	cs pos {X} {Y} {Z} electrobolt:skip(0.5)
 	ifnot success|=|3 quit
 #Pipes:prerun[757]
+	cs pos {X} {Y} {Z} metalgrate
 	setsub X 1
 quit
 
@@ -86,8 +89,10 @@ jump #Pipes:prerun[758]
 #Pipes:prerun[758]:try
 	setrandrange success 1 5
 	effect electric {X} {Y} {Z} 0 0 0
+	cs pos {X} {Y} {Z} electrobolt:skip(0.5)
 	ifnot success|=|3 quit
 #Pipes:prerun[758]
+	cs pos {X} {Y} {Z} metalgrate
 	setadd X 1
 quit
 
@@ -111,8 +116,10 @@ jump #Pipes:prerun[759]
 #Pipes:prerun[759]:try
 	setrandrange success 1 5
 	effect electric {X} {Y} {Z} 0 0 0
+	cs pos {X} {Y} {Z} electrobolt:skip(0.5)
 	ifnot success|=|3 quit
 #Pipes:prerun[759]
+	cs pos {X} {Y} {Z} metalgrate
 	setadd Z 1
 quit
 
@@ -136,8 +143,10 @@ jump #Pipes:prerun[760]
 #Pipes:prerun[760]:try
 	setrandrange success 1 5
 	effect electric {X} {Y} {Z} 0 0 0
+	cs pos {X} {Y} {Z} electrobolt:skip(0.5)
 	ifnot success|=|3 quit
 #Pipes:prerun[760]
+	cs pos {X} {Y} {Z} metalgrate
 	setsub Z 1
 quit
 
@@ -171,6 +180,8 @@ quit
 	else set state{X},{Y},{Z} true
 	else tempblock 762 {X} {Y} {Z}
 	else tempblock 763 {X} {Y} {Z}
+	else cs pos {X} {Y} {Z} headlight:choose(1):pitch(1.25)
+	else cs pos {X} {Y} {Z} headlight:choose(1):pitch(1.5)
 quit
 
 // lamp on
@@ -180,6 +191,8 @@ quit
 	else set state{X},{Y},{Z} true
 	else tempblock 763 {X} {Y} {Z}
 	else tempblock 762 {X} {Y} {Z}
+	else cs pos {X} {Y} {Z} headlight:choose(1):pitch(1.5)
+	else cs pos {X} {Y} {Z} headlight:choose(1):pitch(1.25)
 quit
 
 // door
@@ -223,6 +236,7 @@ quit
 
 #opendoor
 // direction, velocity
+	cs pos {X} {Y} {Z} door move:choose(3)
 	setsub Y 1
 	setblockid id {X} {Y} {Z}
 	if id|=|595 jump #opendoor
@@ -241,10 +255,13 @@ quit
 		else jump #resetopendoorloop
 		setadd {runArg1} {runArg2}
 	jump #opendoorloop
+	cs me sh
+	cs pos {X} {Y} {Z} door stop:choose(5)
 quit
 
 #closedoor
 // direction, velocity
+	cs pos {X} {Y} {Z} door move:choose(3)
 	setadd Y 1
 	setblockid id {X} {Y} {Z}
 	if id|=|595 jump #closedoor
@@ -263,6 +280,8 @@ quit
 		else jump #resetclosedoorloop
 		setadd {runArg1} {runArg2}
 	jump #closedoorloop
+	cs me sh
+	cs pos {X} {Y} {Z} door stop:choose(5)
 quit
 
 #Pipes:gizmo[0]
@@ -328,6 +347,7 @@ quit
 
 // delay
 #Pipes:gizmo[731]
+	cs pos {X} {Y} {Z} ticktock:cut(.2)
 	tempblock 730 {X} {Y} {Z}
 	jump #Pipes:schedulebox|10
 quit
@@ -367,8 +387,10 @@ quit
 	if replying quit
 	if state{MBX},{MBY},{MBZ} quit
 	set state{MBX},{MBY},{MBZ} true
+	setrandrange variant 2 13
 	setadd extremelyuselesschestsopened 1
 	if extremelyuselesschestsopened|<|10 tempblock 624 {MBCoords}
+	if extremelyuselesschestsopened|<|10 cs pos {MBCoords} wood:choose({variant}):volume(2)
 	jump #extremelyuselessmsg{extremelyuselesschestsopened}
 quit
 
@@ -502,12 +524,14 @@ quit
 	msg Well, the anticipation is killing me. Let's see what is inside!
 	delay 3000
 	tempblock 624 {MBCoords}
+	cs pos {MBCoords} wood:choose({variant}):volume(2)
 	delay 5000
 	msg What's this?
 	delay 2000
 	msg Oh my goodness.
 	delay 3000
 	msg {uselessmsg4}
+	cs pos {MBCoords} item paper pickup
 	setadd dollars 1
 	cpemsg bot1 POCKETS: &u${dollars}
 	delay 3000
@@ -525,10 +549,13 @@ quit
 #uselesschest
 	if state{MBX},{MBY},{MBZ} quit
 	set state{MBX},{MBY},{MBZ} true
+	setrandrange variant 2 13
+	cs pos {MBCoords} wood:choose({variant}):volume(2)
 	tempblock 624 {MBCoords}
 	setrandrange i 1 4
 	msg {uselessmsg{i}}
 	if i|<|4 quit
+	cs pos {MBCoords} item paper pickup
 	setadd dollars 1
 	cpemsg bot1 POCKETS: &u${dollars}
 quit
@@ -536,6 +563,8 @@ quit
 #usefulchest1
 	if keycard quit
 	set keycard true
+	setrandrange variant 2 13
+	cs pos {MBCoords} wood:choose({variant}):volume(2)
 	tempblock 624 {MBCoords}
 	msg You found the &6ID CARD&7 and put it in your pockets.
 	cpemsg bot2 &6ID CARD
@@ -545,6 +574,7 @@ quit
 #foundkey
 	if key quit
 	set key true
+	cs pos {MBCoords} coin:choose(2):pitch(1.5)
 	if screwdriver set keycard true
 	tempblock 0 {MBCoords}
 	msg You found the &6KEY&7 and put it in your pockets.
