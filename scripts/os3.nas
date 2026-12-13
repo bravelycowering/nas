@@ -65,7 +65,7 @@ jump #Pipes:prerun[757]
 	cs pos {X} {Y} {Z} electrobolt:skip(0.5)
 	ifnot success|=|3 quit
 #Pipes:prerun[757]
-	cs pos {X} {Y} {Z} metalgrate
+	cs pos {X} {Y} {Z} metal solid
 	setsub X 1
 quit
 
@@ -92,7 +92,7 @@ jump #Pipes:prerun[758]
 	cs pos {X} {Y} {Z} electrobolt:skip(0.5)
 	ifnot success|=|3 quit
 #Pipes:prerun[758]
-	cs pos {X} {Y} {Z} metalgrate
+	cs pos {X} {Y} {Z} metal solid
 	setadd X 1
 quit
 
@@ -119,7 +119,7 @@ jump #Pipes:prerun[759]
 	cs pos {X} {Y} {Z} electrobolt:skip(0.5)
 	ifnot success|=|3 quit
 #Pipes:prerun[759]
-	cs pos {X} {Y} {Z} metalgrate
+	cs pos {X} {Y} {Z} metal solid
 	setadd Z 1
 quit
 
@@ -146,7 +146,7 @@ jump #Pipes:prerun[760]
 	cs pos {X} {Y} {Z} electrobolt:skip(0.5)
 	ifnot success|=|3 quit
 #Pipes:prerun[760]
-	cs pos {X} {Y} {Z} metalgrate
+	cs pos {X} {Y} {Z} metal solid
 	setsub Z 1
 quit
 
@@ -247,7 +247,7 @@ quit
 		set {runArg1} {start}
 		setadd Y 1
 		setblockid id {X} {Y} {Z}
-		ifnot id|=|595 quit
+		ifnot id|=|595 jump #opendoorend
 		delay 150
 	#opendoorloop
 		setblockid id {X} {Y} {Z}
@@ -255,6 +255,7 @@ quit
 		else jump #resetopendoorloop
 		setadd {runArg1} {runArg2}
 	jump #opendoorloop
+	#opendoorend
 	cs me sh
 	cs pos {X} {Y} {Z} door stop:choose(5)
 quit
@@ -272,7 +273,7 @@ quit
 		set {runArg1} {start}
 		setsub Y 1
 		setblockid id {X} {Y} {Z}
-		ifnot id|=|595 quit
+		ifnot id|=|595 jump #closedoorend
 		delay 150
 	#closedoorloop
 		setblockid id {X} {Y} {Z}
@@ -280,6 +281,7 @@ quit
 		else jump #resetclosedoorloop
 		setadd {runArg1} {runArg2}
 	jump #closedoorloop
+	#closedoorend
 	cs me sh
 	cs pos {X} {Y} {Z} door stop:choose(5)
 quit
