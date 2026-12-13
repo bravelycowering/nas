@@ -180,7 +180,7 @@ quit
 	if dir|=|"Z+" setsub DZ 1
 	if dir|=|"Z-" setadd DZ 1
 	effect explosionsteamsmall {X} {Y} {Z} {DX} {DY} {DZ}
-	cs pos {X} {Y} {Z} steam hiss:choose(2):skip(0.6):pitch(1.2):echo(0.2,0.8)
+	cs pos {X} {Y} {Z} steam hiss:choose(2):skip(.6):pitch(1.2)
 quit
 
 // lamp off
