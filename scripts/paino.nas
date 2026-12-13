@@ -14,7 +14,7 @@ quit
 	set coords {click.coords}
 	setsplit coords " "
 	if label #onClick[{id}] call #onClick[{id}]
-quit
+quit 
 
 #onClick[546]
 #onClick[547]
