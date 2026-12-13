@@ -21,6 +21,8 @@ quit
 
 #input
 	ifnot runArg1|=|"sound" jump #endChangeSound
+		setlength runArg2
+		if runArg2.Length|>|32 jump #tooLong
 		if runArg2|=|"" set SOUND noteblock:choose(14)
 		else set SOUND {runArg2}
 		msg &SSound set to &b{SOUND}
@@ -30,6 +32,10 @@ quit
 	#endChangeSound
 	msg &a/in sound <sound>
 	msg &H Sets the piano sound
+quit
+
+#tooLong
+	msg &cChatsound "{runArg2}" is {runArg2.Length} characters but must be 32 at most.
 quit
 
 #onCoordChanged
