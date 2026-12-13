@@ -709,10 +709,13 @@ quit
 	if PlayerZ|>|233 set onit false
 	if PlayerZ|<|231 set onit false
 	if plot|>=|1 quit
+	cs pos {MBCoords} metal solid
 	set plot 1
 	msg You hear a rumble...
+	cs me rumble:choose(5)
 	freeze
 	delay 2000
+	cs me door move:choose(3)
 	call #9waytempchunk|262|190|231|264|193|233|262|191|231
 	if onit cmd reltp 0 1 0
 	delay 300
@@ -724,6 +727,7 @@ quit
 	if onit cmd reltp 0 1 0
 	delay 300
 	call #9waytempchunk|262|190|231|264|193|233|262|194|231
+	cs me door stop:choose(5):volume(2)
 	if onit cmd reltp 0 1 0
 	if onit unfreeze
 quit
@@ -793,10 +797,12 @@ quit
 	set Y {MBY}
 	setsub Y 1
 	tempblock 0 {MBX} {Y} {MBZ}
+	cs pos {MBX} {Y} {MBZ} glass impact bullet
 quit
 
 #2
 	if plot|>=|2 quit
+	cs pos {MBCoords} wood impacthard
 	set plot 2
 	env fog 000
 	msg *CRUNCH*
@@ -807,8 +813,11 @@ quit
 	motd -hax -push model=humanoid
 	delay 1200
 	tempblock 763 263 73 232
+	cs pos 263 73 232 headlight:choose(1):pitch(1.5)
 	delay 300
 	tempblock 762 263 73 232
+	cs pos 263 73 232 blink1:pitch(3)
 	delay 50
 	tempblock 763 263 73 232
+	cs pos 263 73 232 blink1:pitch(3)
 quit
