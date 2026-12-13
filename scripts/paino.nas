@@ -25,6 +25,8 @@ quit
 		else set SOUND {runArg2}
 		msg &SSound set to &b{SOUND}
 		msg &SType &a/in sound&S to reset it.
+		cs me {SOUND}
+		quit
 	#endChangeSound
 	msg &a/in sound <sound>
 	msg &H Sets the piano sound
