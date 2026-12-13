@@ -4,6 +4,9 @@ using no_runarg_underscore_conversion
 
 #onJoin
 	clickevent sync register #onClick
+	set NOTES 440|466.164|493.883|523.251|554.365|587.330|622.254|659.255|698.456|739.989|783.991|830.609
+	setsplit NOTES |
+	set PITCH 369.994
 quit
 
 #onClick
@@ -11,9 +14,6 @@ quit
 	set coords {click.coords}
 	setsplit coords " "
 	if label #onClick[{id}] call #onClick[{id}]
-	set NOTES 440|466.164|493.883|523.251|554.365|587.330|622.254|659.255|698.456|739.989|783.991|830.609
-	setsplit NOTES |
-	set PITCH 369.994
 quit
 
 #onClick[546]
