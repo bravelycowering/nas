@@ -56,7 +56,9 @@ jump #Pipes:prerun[757]
 	set triedkeycard true
 	ifnot allowed jump #nokeycards
 	if screwdriver jump #Pipes:prerun[757]:try
+	cs pos {X} {Y} {Z} kde beep classic:pitch(3)
 	tempblock 740 {X} {Y} {Z}
+	delay 200
 jump #Pipes:prerun[757]
 
 #Pipes:prerun[757]:try
@@ -83,7 +85,9 @@ jump #Pipes:prerun[758]
 	set triedkeycard true
 	ifnot allowed jump #nokeycards
 	if screwdriver jump #Pipes:prerun[758]:try
+	cs pos {X} {Y} {Z} kde beep classic:pitch(3)
 	tempblock 741 {X} {Y} {Z}
+	delay 200
 jump #Pipes:prerun[758]
 
 #Pipes:prerun[758]:try
@@ -110,7 +114,9 @@ jump #Pipes:prerun[759]
 	set triedkeycard true
 	ifnot allowed jump #nokeycards
 	if screwdriver jump #Pipes:prerun[759]:try
+	cs pos {X} {Y} {Z} kde beep classic:pitch(3)
 	tempblock 742 {X} {Y} {Z}
+	delay 200
 jump #Pipes:prerun[759]
 
 #Pipes:prerun[759]:try
@@ -137,7 +143,9 @@ jump #Pipes:prerun[760]
 	set triedkeycard true
 	ifnot allowed jump #nokeycards
 	if screwdriver jump #Pipes:prerun[760]:try
+	cs pos {X} {Y} {Z} kde beep classic:pitch(3)
 	tempblock 743 {X} {Y} {Z}
+	delay 200
 jump #Pipes:prerun[760]
 
 #Pipes:prerun[760]:try
@@ -153,6 +161,7 @@ quit
 #nokeycards
 	msg Seems like a scanner of some kind...
 	msg You will need an &6ID CARD&7 to get past this.
+	cs pos {X} {Y} {Z} buttons snd:choose(7):skip(.21)
 quit
 
 #nokeys
@@ -236,7 +245,7 @@ quit
 
 #opendoor
 // direction, velocity
-	cs pos {X} {Y} {Z} door move:choose(3)
+	cs pos {X} {Y} {Z} door move:choose(3):volume(0.5)
 	setsub Y 1
 	setblockid id {X} {Y} {Z}
 	if id|=|595 jump #opendoor
@@ -262,7 +271,7 @@ quit
 
 #closedoor
 // direction, velocity
-	cs pos {X} {Y} {Z} door move:choose(3)
+	cs pos {X} {Y} {Z} door move:choose(3):volume(0.5)
 	setadd Y 1
 	setblockid id {X} {Y} {Z}
 	if id|=|595 jump #closedoor
