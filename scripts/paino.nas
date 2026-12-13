@@ -66,6 +66,9 @@ jump #play|{note}
 	setpow l_mul {l_octave}
 	setmul l_pitch {l_mul}
 	setdiv l_pitch {PITCH}
+	setmul l_pitch 100000
+	setrounddown l_pitch
+	setdiv l_pitch 100000
 	localcs pos {coords} {SOUND}:pitch({l_pitch})
 quit
 
