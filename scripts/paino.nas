@@ -7,7 +7,10 @@ using no_runarg_underscore_conversion
 	coordchangedevent sync register #onCoordChanged
 	set NOTES 440|466.164|493.883|523.251|554.365|587.330|622.254|659.255|698.456|739.989|783.991|830.609
 	setsplit NOTES |
-	set PITCH 311.127
+	// set PITCH 311.127
+	// set SOUND noteblock:choose(14)
+	set SOUND piano a3
+	set PITCH 440
 quit
 
 #onClick
@@ -51,7 +54,7 @@ jump #play|{note}
 	setpow l_mul {l_octave}
 	setmul l_pitch {l_mul}
 	setdiv l_pitch {PITCH}
-	localcs pos {coords} noteblock:choose(14):pitch({l_pitch})
+	localcs pos {coords} {SOUND}:pitch({l_pitch})
 quit
 
 #place
