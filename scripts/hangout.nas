@@ -143,17 +143,16 @@ quit
 #Item:onItemsUpdate
 	setsplit Trinkets |
 	inventory clear
-	set l_i 0
+	set l_ii 0
 	set l_order 1
 	#updateInv.loop
-		setsplit Trinkets[{l_i}] :
-		call #Item:sethas|l_has|{Trinkets[{l_i}][0]}
-		msg l_has {l_i} {l_order} Trinkets[{l_i}] = {Trinkets[{l_i}]}
-		if l_has inventory order {Trinkets[{l_i}][1]} {l_order}
-		else inventory order {Trinkets[{l_i}][2]} {l_order}
-		setadd l_i 1
+		setsplit Trinkets[{l_ii}] :
+		call #Item:sethas|l_has|{Trinkets[{l_ii}][0]}
+		if l_has inventory order {Trinkets[{l_ii}][1]} {l_order}
+		else inventory order {Trinkets[{l_ii}][2]} {l_order}
+		setadd l_ii 1
 		setadd l_order 1
-	if l_i|<|Trinkets.Length jump #updateInv.loop
+	if l_ii|<|Trinkets.Length jump #updateInv.loop
 quit
 
 #dialogue
