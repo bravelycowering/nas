@@ -124,12 +124,12 @@ include os/bravelycowering+lib
 	call #Item:define|TEST_ITEM\\Looks like some kind of small white dog.
 	call #Item:define|IMPORTANT_TEST_ITEM!\\This seems kind of important...
 	call #Item:define|PARTY_POPPER\\A reusable confetti launcher. Somehow there's always more confetti...
-	set Trinkets {Trinkets}|PARTY_POPPER:PartyPopper:745
 	call #Item:define|CHEST_LID\\The lid of a chest, ripped right off the hinges.
-	set Trinkets {Trinkets}|CHEST_LID:ChestLid:744
 	call #Item:define|EGG!:Egg
-	set Trinkets {Trinkets}|EGG:Egg:743
 	call #Item:setsaving|true
+	set Trinkets {Trinkets}|PARTY_POPPER:PartyPopper:745
+	set Trinkets {Trinkets}|CHEST_LID:ChestLid:744
+	set Trinkets {Trinkets}|EGG:Egg:743
 	call #Item:onItemsUpdate|true
 	// setup level permissions
 	set l_lvlname |{LevelName}
@@ -146,7 +146,7 @@ quit
 	set l_i 0
 	set l_order 1
 	#updateInv.loop
-		setsplit Trinkets[{l_i}]
+		setsplit Trinkets[{l_i}] :
 		call #Item:sethas|l_has|{Trinkets[{l_i}][0]} {l_order}
 		if l_has inventory order {Trinkets[{l_i}][1]} {l_order}
 		else inventory order {Trinkets[{l_i}][2]} {l_order}
