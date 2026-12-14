@@ -147,7 +147,7 @@ quit
 	set l_order 1
 	#updateInv.loop
 		setsplit Trinkets[{l_i}] :
-		call #Item:sethas|l_has|{Trinkets[{l_i}][0]} {l_order}
+		call #Item:sethas|l_has|{Trinkets[{l_i}][0]}
 		if l_has inventory order {Trinkets[{l_i}][1]} {l_order}
 		else inventory order {Trinkets[{l_i}][2]} {l_order}
 		setadd l_i 1
