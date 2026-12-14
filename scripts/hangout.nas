@@ -123,11 +123,14 @@ include os/bravelycowering+lib
 	set Item:dropCmdTip /in drop
 	call #Item:define|TEST_ITEM\\Looks like some kind of small white dog.
 	call #Item:define|IMPORTANT_TEST_ITEM!\\This seems kind of important...
-	call #Item:define|PARTY_POPPER:PartyPopper\\A reusable confetti launcher. Somehow there's always more confetti...
-	call #Item:define|CHEST_LID:ChestLid\\The lid of a chest, ripped right off the hinges.
+	call #Item:define|PARTY_POPPER\\A reusable confetti launcher. Somehow there's always more confetti...
+	set Trinkets {Trinkets}|PARTY_POPPER:PartyPopper:745
+	call #Item:define|CHEST_LID\\The lid of a chest, ripped right off the hinges.
+	set Trinkets {Trinkets}|CHEST_LID:ChestLid:744
 	call #Item:define|EGG!:Egg
+	set Trinkets {Trinkets}|EGG:Egg:743
 	call #Item:setsaving|true
-	call #Item:setinventory|true
+	call #Item:onItemsUpdate|true
 	// setup level permissions
 	set l_lvlname |{LevelName}
 	set l_playername |@p
@@ -135,6 +138,21 @@ include os/bravelycowering+lib
 	else set manager false
 	if manager msg &aYou've been detected as the owner of this OS map!
 	reach 5
+quit
+
+#Item:onItemsUpdate
+	setsplit Trinkets |
+	inventory clear
+	set l_i 0
+	set l_order 1
+	#updateInv.loop
+		setsplit Trinkets[{l_i}]
+		call #Item:sethas|l_has|{Trinkets[{l_i}][0]} {l_order}
+		if l_has inventory order {Trinkets[{l_i}][1]} {l_order}
+		else inventory order {Trinkets[{l_i}][2]} {l_order}
+		setadd l_i 1
+		setadd l_order 1
+	if l_i|<|Trinkets.Length jump #updateInv.loop
 quit
 
 #dialogue
@@ -353,7 +371,9 @@ quit
 #onClickBlock[55]
 #onClickBlock[760]
 #onClickBlock[761]
-	localcs pos {click.coords} knocking
+	setrandrange l_chance 1 100
+	if l_chance|=|1 localcs pos {click.coords} knocking again:choose(1)
+	else localcs pos {click.coords} knocking
 	setadd statistics.interact.door. 1
 quit
 
