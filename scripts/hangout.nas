@@ -9,6 +9,9 @@ include os/bravelycowering+lib
 #MOVABLE[143]
 #MOVABLE[602]
 #MOVABLE[603]
+#MOVABLE[605]
+#MOVABLE[606]
+#MOVABLE[607]
 
 #SWAPPABLE[0]
 #SWAPPABLE[8]
@@ -28,6 +31,9 @@ include os/bravelycowering+lib
 #FALLS[143]
 #FALLS[602]
 #FALLS[603]
+#FALLS[605]
+#FALLS[606]
+#FALLS[607]
 
 #UNSTABLE[461]
 
@@ -57,6 +63,9 @@ include os/bravelycowering+lib
 	set MOVESTAT[143] barrel
 	set MOVESTAT[602] barrel
 	set MOVESTAT[603] barrel
+	set MOVESTAT[605] drum
+	set MOVESTAT[606] drum
+	set MOVESTAT[607] drum
 	// set movable transforms
 	set TRANSFORM[143][AwayX] 602
 	set TRANSFORM[143][TowardsX] 602
@@ -66,8 +75,26 @@ include os/bravelycowering+lib
 	set TRANSFORM[602][TowardsX] 143
 	set TRANSFORM[603][AwayZ] 143
 	set TRANSFORM[603][TowardsZ] 143
+	set TRANSFORM[605][AwayX] 606
+	set TRANSFORM[605][TowardsX] 606
+	set TRANSFORM[605][AwayZ] 607
+	set TRANSFORM[605][TowardsZ] 607
+	set TRANSFORM[606][AwayX] 605
+	set TRANSFORM[606][TowardsX] 605
+	set TRANSFORM[607][AwayZ] 605
+	set TRANSFORM[607][TowardsZ] 605
+	// set move sounds
+	set MOVESOUNDS[141] wood stepleft:volume(2)|wood stepright:volume(2)
+	set MOVESOUNDS[142] wood stepleft:volume(2)|wood stepright:volume(2)
+	set MOVESOUNDS[143] wood stepleft:volume(2)|wood stepright:volume(2)
+	set MOVESOUNDS[602] wood stepleft:volume(2)|wood stepright:volume(2)
+	set MOVESOUNDS[603] wood stepleft:volume(2)|wood stepright:volume(2)
+	set MOVESOUNDS[605] solidmetal stepleft:volume(2)|solidmetal stepright:volume(2)
+	set MOVESOUNDS[606] solidmetal stepleft:volume(2)|solidmetal stepright:volume(2)
+	set MOVESOUNDS[607] solidmetal stepleft:volume(2)|solidmetal stepright:volume(2)
 	// set statistics
 	if statistics.moved.barrel.|=|"" set statistics.moved.barrel. 0
+	if statistics.moved.drum.|=|"" set statistics.moved.drum. 0
 	if statistics.moved.crate.|=|"" set statistics.moved.crate. 0
 	if statistics.moved.bench.|=|"" set statistics.moved.bench. 0
 	if statistics.chests.|=|"" set statistics.chests. 0
@@ -83,6 +110,9 @@ include os/bravelycowering+lib
 	set HELP.BLOCK[143] {HELP.GENERIC.MOVE}
 	set HELP.BLOCK[602] {HELP.GENERIC.MOVE}
 	set HELP.BLOCK[603] {HELP.GENERIC.MOVE}
+	set HELP.BLOCK[605] {HELP.GENERIC.MOVE}
+	set HELP.BLOCK[606] {HELP.GENERIC.MOVE}
+	set HELP.BLOCK[607] {HELP.GENERIC.MOVE}
 	// misc contsts
 	set DEFAULTREWARD coins|1
 	set FLOWERTALK Hi!|Don't mind us :)|Just some regular talking flowers!|We know historically talking flowers aren't the most trustworthy, but we're just doing our job.|...Are you curious about that?|Well, since you clicked on us, we'll assume you already know how to move crates and barrels.|You may have also figured out that you cant push them if another crate is in front of them.|It's just too heavy!|As it turns out, if you're clever you can use the barrels to trap people inside this house.|The map creator has to come by and unblock the entrances when that happens.|That's where we come in! :)|Our job is to not let any movable objects pass.|If they try, we ask them nicely not to, and usually that works!|:)|...|Golly, we can't imagine talking to some flowers is that exciting.|Especially not here!|We appreciate you taking the time to listen to what we had to say, but...|Don't you have anything better to do?
@@ -375,7 +405,8 @@ quit
 	set moveby {{runArg1}[{face}]}
 	setblockid myID {click.coords}
 	set potentialTransform {TRANSFORM[{myID}][{face}]}
-	cs pos {click.coords} wood stepleft:volume(2)
+	setrandlist l_sound {MOVESOUNDS[{myID}]}
+	cs pos {click.coords} {l_sound}
 	ifnot potentialTransform|=|"" set myID {potentialTransform}
 	ifnot moveby|=|"" jump #tryMoveBy|{myID}|{click.coords}|{moveby}
 quit
