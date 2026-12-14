@@ -127,8 +127,8 @@ include os/bravelycowering+lib
 	call #Item:define|CHEST_LID\\The lid of a chest, ripped right off the hinges.
 	call #Item:define|EGG!:Egg
 	call #Item:setsaving|true
-	set Trinkets {Trinkets}|PARTY_POPPER:PartyPopper:745
 	set Trinkets {Trinkets}|CHEST_LID:ChestLid:744
+	set Trinkets {Trinkets}|PARTY_POPPER:PartyPopper:745
 	set Trinkets {Trinkets}|EGG:Egg:743
 	call #Item:onItemsUpdate|true
 	// setup level permissions
