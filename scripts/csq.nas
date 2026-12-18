@@ -21,10 +21,12 @@ jump #play|SONG
 	if l_delay[0]|=|"0" set l_delay .{l_delay[1][0]}{l_delay[1][1]}{l_delay[1][2]}
 	else set l_delay {l_delay[0]}.{l_delay[1][0]}{l_delay[1][1]}{l_delay[1][2]}
 	#queue.send
-	cs me x:cut(.01):loop():cut({l_delay}){runArg2}
+	if debug msg x:cut(.01):loop():cut({l_delay}){runArg2}
+	set l_queue {l_queue}|x:cut(.01):loop():cut({l_delay}){runArg2}
 quit
 
 #play
+	set l_queue
 	set snd noteblock:choose(14)
 	set bpm 120
 	set pos 0
@@ -53,6 +55,12 @@ quit
 		#play.loopcontinue
 		setadd l_n 1
 	if l_n|<|{l_songpkg}.Length jump #play.loop
+	set l_i 0
+	setsplit l_queue |
+	#play.loopqueue
+		localcs all {l_queue[{l_i}]}
+		setadd l_i 1
+	if l_i|<|l_queue.Length jump #play.loopqueue
 quit
 
 // basepitch = 369.994
