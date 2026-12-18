@@ -468,7 +468,13 @@ jump #tryMove|{runArg1}|{runArg2}|{moveto[0]} {moveto[1]} {moveto[2]}
 	ifnot MOVESTAT[{myID}]|=|"" setadd statistics.moved.{MOVESTAT[{myID}]}. 1
 quit
 
+#checkifitem
+
+quit
+
 #onClickHeld[747]
+	call #Item:sethas|l_has|PARTY_POPPER
+	ifnot l_has quit
 	setrandrange l_duration 30 50
 	localcs me bigpartyblower:cut(.3)bigpartyblower:skip(1.{l_duration})
 	call #partypopper.particle|red
@@ -477,6 +483,12 @@ quit
 	call #partypopper.particle|blue
 	call #partypopper.particle|purple
 	call #partypopper.particle|white
+quit
+
+#onClickHeld[746]
+	call #Item:sethas|l_has|EGG
+	ifnot l_has quit
+	localcs me computercalculatefinish:choose(6):skip(.2):cut(.2)
 quit
 
 #partypopper.particle
