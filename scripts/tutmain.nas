@@ -73,5 +73,6 @@ quit
 	if amelia set type 100%
 	else set type Any%
 	cpemsg announce &fFinal {type} time: &e{time.Timer}
+	cpemsg smallannounce
 	cs me noteblock:choose(14):pitch(2)
 quit
