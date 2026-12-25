@@ -1,0 +1,77 @@
+include os/bravelycowering+lib
+
+#onJoin
+	msg &7Type &a/in start&7 to begin!
+quit
+
+#input
+	if runArg1|=|"start" jump #startSpeedrun
+quit
+
+#startSpeedrun
+	set amelia false
+	set running true
+	set runTimeStart {epochMS}
+	setadd runTimeStart 5000
+	kill
+	freeze
+	cpemsg announce &7Starting in &f5&7 seconds!
+	cs me noteblock:choose(5)
+	delay 1000
+	ifnot running quit
+	cpemsg announce &7Starting in &f5&7 seconds!
+	cs me noteblock:choose(5)
+	delay 1000
+	ifnot running quit
+	cpemsg announce &7Starting in &f5&7 seconds!
+	cs me noteblock:choose(5)
+	delay 1000
+	ifnot running quit
+	cpemsg announce &7Starting in &f5&7 seconds!
+	cs me noteblock:choose(5)
+	delay 1000
+	ifnot running quit
+	cpemsg announce &7Starting in &f5&7 seconds!
+	cs me noteblock:choose(5)
+	delay 1000
+	ifnot running quit
+	unfreeze
+	cpemsg announce &aGO!
+	cs me noteblock:choose(14):pitch(2)
+	#loop
+		set time {epochMS}
+		setsub time {runTimeStart}
+		call #Time:settimer|time
+		cpemsg smallannounce {time.Timer}
+		delay 50
+		resetactioncount
+	if running jump #loop
+quit
+
+#amelia
+	set amelia true
+	tempblock {MBCoords} air
+	msg &oAmelia: &xHey there, welcome!
+	delay msgDelay
+	msg &oAmelia: &xTo get to the rest of the server you'll need to &bfly to the top of the tower &xby using &bhax&x.
+	delay msgDelay
+	msg &oAmelia: &bClick the sign &xover there to learn how &bhax &xworks.
+	delay msgDelay
+	tempblock {MBCoords} Interest
+quit
+
+#ninja
+	msg &rNinja: &7say &b/main &7to finish this tutorial.
+quit
+
+#endSpeedrun
+	ifnot running quit
+	set running false
+	set time {epochMS}
+	setsub time {runTimeStart}
+	call #Time:settimer|time
+	if amelia set type 100%
+	else set type Any%
+	cpemsg announce &fFinal {type} time: &e{time.Timer}
+	cs me noteblock:choose(14):pitch(2)
+quit
