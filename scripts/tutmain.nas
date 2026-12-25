@@ -2,6 +2,12 @@ include os/bravelycowering+lib
 
 #onJoin
 	msg &7Type &a/in start&7 to begin!
+	coordchangedevent async register #onCoordChanged
+quit
+
+#onCoordChanged
+	setadd moves 1
+	if countdown set glitchless false
 quit
 
 #input
@@ -14,6 +20,8 @@ quit
 	set sign false
 	set ameliafull false
 	set countdown false
+	set moves 0
+	set glitchless true
 	set runTimeStart {epochMS}
 	setadd runTimeStart 5000
 	boost 0 0 0 1 1 1
@@ -58,6 +66,7 @@ quit
 quit
 
 #amelia
+	if countdown set glitchless false
 	set l_runningstate {running}
 	set amelia true
 	tempblock 0 {MBCoords}
@@ -75,11 +84,13 @@ quit
 quit
 
 #sign
+	if countdown set glitchless false
 	set sign true
 	msg &xSign: &fYou can use the Z key to toggle flight. While flying, Q or spacebar goes up and E goes down. You can hold left shift to go faster while moving. X toggles noclip which behaves similar to flying.
 quit
 
 #ninja
+	if countdown set glitchless false
 	msg &rNinja: &7say &b/main &7to finish this tutorial.
 // quit
 
@@ -97,7 +108,9 @@ quit
 	ifnot amelia set type Any%
 	ifnot ameliafull set type Any%
 	ifnot sign set type Any%
-	ifnot countdown set type Any%
+	if moves|<|1 set glitchless false
+	if countdown set glitchless false
+	if glitchless set type {type} Glitchless
 	cpemsg announce &fFinal {type} time: &e{time.Timer}
 	msg &fFinal {type} time: &e{time.Timer}
 	cs me noteblock:choose(14):pitch(2)
