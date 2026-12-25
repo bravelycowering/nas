@@ -7,7 +7,8 @@ quit
 
 #onCoordChanged
 	setadd moves 1
-	if countdown set glitchless false
+	if moves|<|2 quit
+	ifnot countdown set glitchless false
 quit
 
 #input
@@ -66,7 +67,7 @@ quit
 quit
 
 #amelia
-	if countdown set glitchless false
+	ifnot countdown set glitchless false
 	set l_runningstate {running}
 	set amelia true
 	tempblock 0 {MBCoords}
@@ -84,13 +85,13 @@ quit
 quit
 
 #sign
-	if countdown set glitchless false
+	ifnot countdown set glitchless false
 	set sign true
 	msg &xSign: &fYou can use the Z key to toggle flight. While flying, Q or spacebar goes up and E goes down. You can hold left shift to go faster while moving. X toggles noclip which behaves similar to flying.
 quit
 
 #ninja
-	if countdown set glitchless false
+	ifnot countdown set glitchless false
 	msg &rNinja: &7say &b/main &7to finish this tutorial.
 // quit
 
