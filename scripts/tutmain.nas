@@ -50,19 +50,19 @@ quit
 
 #amelia
 	set amelia true
-	tempblock {MBCoords} air
+	tempblock 0 {MBCoords}
 	msg &oAmelia: &xHey there, welcome!
 	delay msgDelay
 	msg &oAmelia: &xTo get to the rest of the server you'll need to &bfly to the top of the tower &xby using &bhax&x.
 	delay msgDelay
 	msg &oAmelia: &bClick the sign &xover there to learn how &bhax &xworks.
 	delay msgDelay
-	tempblock {MBCoords} Interest
+	tempblock Interest {MBCoords}
 quit
 
 #ninja
 	msg &rNinja: &7say &b/main &7to finish this tutorial.
-quit
+// quit
 
 #endSpeedrun
 	ifnot running quit
