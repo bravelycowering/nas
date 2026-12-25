@@ -9,6 +9,7 @@ quit
 quit
 
 #startSpeedrun
+	if running quit
 	set amelia false
 	set running true
 	set runTimeStart {epochMS}
