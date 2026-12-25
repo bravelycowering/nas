@@ -92,6 +92,7 @@ quit
 	ifnot ameliafull set type Any%
 	ifnot sign set type Any%
 	cpemsg announce &fFinal {type} time: &e{time.Timer}
+	msg &fFinal {type} time: &e{time.Timer}
 	cs me noteblock:choose(14):pitch(2)
 	unfreeze
 quit
