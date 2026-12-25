@@ -9,7 +9,6 @@ quit
 quit
 
 #startSpeedrun
-	if running quit
 	set running true
 	set amelia false
 	set sign false
@@ -50,7 +49,10 @@ quit
 		cpemsg smallannounce {time.Timer}
 		delay 50
 		resetactioncount
+		ifnot countdown jump #loop.end
 	if running jump #loop
+	#loop.end
+	cpemsg smallannounce
 quit
 
 #amelia
@@ -90,7 +92,6 @@ quit
 	ifnot ameliafull set type Any%
 	ifnot sign set type Any%
 	cpemsg announce &fFinal {type} time: &e{time.Timer}
-	cpemsg smallannounce
 	cs me noteblock:choose(14):pitch(2)
 	unfreeze
 quit
