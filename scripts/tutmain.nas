@@ -16,7 +16,9 @@ quit
 	set countdown false
 	set runTimeStart {epochMS}
 	setadd runTimeStart 5000
+	boost 0 0 0 1 1 1
 	kill
+	
 	freeze
 	cpemsg announce &7Starting in &f5&7 seconds!
 	cs me noteblock:choose(5)
