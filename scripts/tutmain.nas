@@ -20,19 +20,19 @@ quit
 	cs me noteblock:choose(5)
 	delay 1000
 	ifnot running quit
-	cpemsg announce &7Starting in &f5&7 seconds!
+	cpemsg announce &7Starting in &f4&7 seconds!
 	cs me noteblock:choose(5)
 	delay 1000
 	ifnot running quit
-	cpemsg announce &7Starting in &f5&7 seconds!
+	cpemsg announce &7Starting in &f3&7 seconds!
 	cs me noteblock:choose(5)
 	delay 1000
 	ifnot running quit
-	cpemsg announce &7Starting in &f5&7 seconds!
+	cpemsg announce &7Starting in &f2&7 seconds!
 	cs me noteblock:choose(5)
 	delay 1000
 	ifnot running quit
-	cpemsg announce &7Starting in &f5&7 seconds!
+	cpemsg announce &7Starting in &f1&7 seconds!
 	cs me noteblock:choose(5)
 	delay 1000
 	ifnot running quit
