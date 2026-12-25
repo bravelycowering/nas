@@ -92,4 +92,5 @@ quit
 	cpemsg announce &fFinal {type} time: &e{time.Timer}
 	cpemsg smallannounce
 	cs me noteblock:choose(14):pitch(2)
+	unfreeze
 quit
