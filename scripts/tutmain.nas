@@ -110,7 +110,7 @@ quit
 	ifnot ameliafull set type Any%
 	ifnot sign set type Any%
 	if moves|<|1 set glitchless false
-	if countdown set glitchless false
+	ifnot countdown set glitchless false
 	ifnot glitchless set type {type} Glitched
 	cpemsg announce &fFinal {type} time: &e{time.Timer}
 	msg &fFinal {type} time: &e{time.Timer}
