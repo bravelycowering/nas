@@ -18,7 +18,7 @@ quit
 	setadd runTimeStart 5000
 	boost 0 0 0 1 1 1
 	kill
-	
+	boost 0 0 0 1 1 1
 	freeze
 	cpemsg announce &7Starting in &f5&7 seconds!
 	cs me noteblock:choose(5)
@@ -58,15 +58,19 @@ quit
 quit
 
 #amelia
+	set l_runningstate {running}
 	set amelia true
 	tempblock 0 {MBCoords}
 	msg &oAmelia: &xHey there, welcome!
 	delay msgDelay
+	ifnot running|=|l_runningstate jump #amelia.reset
 	msg &oAmelia: &xTo get to the rest of the server you'll need to &bfly to the top of the tower &xby using &bhax&x.
 	delay msgDelay
+	ifnot running|=|l_runningstate jump #amelia.reset
 	msg &oAmelia: &bClick the sign &xover there to learn how &bhax &xworks.
 	set ameliafull true
 	delay msgDelay
+	#amelia.reset
 	tempblock Interest {MBCoords}
 quit
 
@@ -93,6 +97,7 @@ quit
 	ifnot amelia set type Any%
 	ifnot ameliafull set type Any%
 	ifnot sign set type Any%
+	ifnot countdown set type Any%
 	cpemsg announce &fFinal {type} time: &e{time.Timer}
 	msg &fFinal {type} time: &e{time.Timer}
 	cs me noteblock:choose(14):pitch(2)
