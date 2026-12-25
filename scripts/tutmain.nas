@@ -10,8 +10,11 @@ quit
 
 #startSpeedrun
 	if running quit
-	set amelia false
 	set running true
+	set amelia false
+	set sign false
+	set ameliafull false
+	set countdown false
 	set runTimeStart {epochMS}
 	setadd runTimeStart 5000
 	kill
@@ -39,6 +42,7 @@ quit
 	unfreeze
 	cpemsg announce &aGO!
 	cs me noteblock:choose(14):pitch(2)
+	set countdown true
 	#loop
 		set time {epochMS}
 		setsub time {runTimeStart}
@@ -57,8 +61,14 @@ quit
 	msg &oAmelia: &xTo get to the rest of the server you'll need to &bfly to the top of the tower &xby using &bhax&x.
 	delay msgDelay
 	msg &oAmelia: &bClick the sign &xover there to learn how &bhax &xworks.
+	set ameliafull true
 	delay msgDelay
 	tempblock Interest {MBCoords}
+quit
+
+#sign
+	set sign true
+	msg &xSign: &fYou can use the Z key to toggle flight. While flying, Q or spacebar goes up and E goes down. You can hold left shift to go faster while moving. X toggles noclip which behaves similar to flying.
 quit
 
 #ninja
@@ -71,8 +81,10 @@ quit
 	set time {epochMS}
 	setsub time {runTimeStart}
 	call #Time:settimer|time
-	if amelia set type 100%
-	else set type Any%
+	set type 100%
+	ifnot amelia set type Any%
+	ifnot ameliafull set type Any%
+	ifnot sign set type Any%
 	cpemsg announce &fFinal {type} time: &e{time.Timer}
 	cpemsg smallannounce
 	cs me noteblock:choose(14):pitch(2)
