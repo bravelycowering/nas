@@ -111,7 +111,7 @@ quit
 	ifnot sign set type Any%
 	if moves|<|1 set glitchless false
 	if countdown set glitchless false
-	if glitchless set type {type} Glitchless
+	ifnot glitchless set type {type} Glitched
 	cpemsg announce &fFinal {type} time: &e{time.Timer}
 	msg &fFinal {type} time: &e{time.Timer}
 	cs me noteblock:choose(14):pitch(2)
