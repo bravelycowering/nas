@@ -80,7 +80,11 @@ quit
 	set running false
 	set time {epochMS}
 	setsub time {runTimeStart}
+	set negative false
+	if time|<|0 set negative true
+	if negative setmul time -1
 	call #Time:settimer|time
+	if negative set time.Timer -{time.Timer}
 	set type 100%
 	ifnot amelia set type Any%
 	ifnot ameliafull set type Any%
