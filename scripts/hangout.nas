@@ -544,12 +544,19 @@ quit
 	msg |---------------------SHOP---------------------|
 	if l_item1|=|"" jump #shop.enditems
 		setsplit l_item1 :
-		call #Item:sethas|l_has|{l_item1[0]}
-		set l_text {Item:definitions[{l_item1[0]}].cname}&7 •
-		if l_has set l_text {l_text} &aAlready Bought
-		else set l_text {l_text} &f{l_item1[1]}&6c
-		msg &f> {l_text}
-		ifnot l_has replysilent 1|{l_text}|#buyitem|{l_item1[0]}|{l_item1[1]}
+		call #Item:setitemid|l_id|{l_item1[0]}
+		set l_cost {l_item1[1]}
+		call #shop.additem
+	if l_item2|=|"" jump #shop.enditems
+		setsplit l_item2 :
+		call #Item:setitemid|l_id|{l_item2[0]}
+		set l_cost {l_item2[1]}
+		call #shop.additem
+	if l_item3|=|"" jump #shop.enditems
+		setsplit l_item3 :
+		call #Item:setitemid|l_id|{l_item3[0]}
+		set l_cost {l_item3[1]}
+		call #shop.additem
 	#shop.enditems
 	msg |----------------------------------------------|
 	msg &e(Say a number to purchase an item.)
@@ -559,6 +566,16 @@ quit
 	ifnot inshop|=|"" jump #shop.busyloop
 quit
 
+#shop.additem
+	call #Item:sethas|l_has|{l_id}
+	set l_text {Item:definitions[{l_id}].cname}&7 •
+	if l_has set l_text {l_text} &aAlready Bought
+	else set l_text {l_text} &f{l_cost}&6c
+	msg &f> {l_text}
+	ifnot l_has replysilent 1|{l_text}|#buyitem|{l_id}|{l_cost}
+quit
+
 #buyitem
+	set inshop
 	msg {runArg1} {runArg2}
 quit
