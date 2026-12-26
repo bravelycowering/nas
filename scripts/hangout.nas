@@ -570,11 +570,12 @@ quit
 quit
 
 #shop.additem
+	set l_num {runArg1}
 	call #Item:sethas|l_has|{l_id}
 	set l_text {Item:definitions[{l_id}].cname}&7 •
 	if l_has set l_text {l_text} &aAlready Bought
 	else set l_text {l_text} &f{l_cost}&6c
-	msg &f> [{runArg1}] {l_text}
+	msg &f> [{l_num}] {l_text}
 	ifnot l_has replysilent 1|{l_text}|#buyitem|{l_id}|{l_cost}
 quit
 
