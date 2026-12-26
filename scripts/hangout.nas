@@ -542,21 +542,24 @@ quit
 	set l_item2 {runArg2}
 	set l_item3 {runArg3}
 	msg |---------------------SHOP---------------------|
+	if coins.|=|1 set coinword coin
+	else set coinword coins
+	msg &7You have &f{coins.}&6 imaginary {coinword}&7.
 	if l_item1|=|"" jump #shop.enditems
 		setsplit l_item1 :
 		call #Item:setitemid|l_id|{l_item1[0]}
 		set l_cost {l_item1[1]}
-		call #shop.additem
+		call #shop.additem|1
 	if l_item2|=|"" jump #shop.enditems
 		setsplit l_item2 :
 		call #Item:setitemid|l_id|{l_item2[0]}
 		set l_cost {l_item2[1]}
-		call #shop.additem
+		call #shop.additem|2
 	if l_item3|=|"" jump #shop.enditems
 		setsplit l_item3 :
 		call #Item:setitemid|l_id|{l_item3[0]}
 		set l_cost {l_item3[1]}
-		call #shop.additem
+		call #shop.additem|3
 	#shop.enditems
 	msg |----------------------------------------------|
 	msg &e(Say a number to purchase an item.)
@@ -571,7 +574,7 @@ quit
 	set l_text {Item:definitions[{l_id}].cname}&7 •
 	if l_has set l_text {l_text} &aAlready Bought
 	else set l_text {l_text} &f{l_cost}&6c
-	msg &f> {l_text}
+	msg &f> [{runArg1}] {l_text}
 	ifnot l_has replysilent 1|{l_text}|#buyitem|{l_id}|{l_cost}
 quit
 
