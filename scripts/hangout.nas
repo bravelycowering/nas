@@ -36,6 +36,8 @@ include os/bravelycowering+lib
 #FALLS[607]
 
 #UNSTABLE[461]
+#UNSTABLE[602]
+#UNSTABLE[603]
 
 #onJoin
 	clickevent sync register #onClick
