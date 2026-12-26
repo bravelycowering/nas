@@ -149,7 +149,6 @@ quit
 	if inshop|=|"" jump #inshop.end
 	if inshop|>|epochMS jump #inshop.end
 		replysilent clear
-		msg &e(Shop exited.)
 		set inshop
 	#inshop.end
 quit
@@ -585,7 +584,8 @@ quit
 	set l_text {Item:definitions[{l_id}].cname}&7 •
 	if l_has set l_text {l_text} &aAlready Bought
 	else set l_text {l_text} &f{l_cost}&6c
-	msg &f> [{l_num}] {l_text}
+	if l_has msg &8[-] {l_text}
+	else msg &f[{l_num}] {l_text}
 	ifnot l_has replysilent 1|{l_text}|#buyitem|{l_id}|{l_cost}
 quit
 
