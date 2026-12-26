@@ -35,6 +35,8 @@ include os/bravelycowering+lib
 #FALLS[606]
 #FALLS[607]
 
+#UNSTABLE[141]
+#UNSTABLE[194]
 #UNSTABLE[461]
 #UNSTABLE[602]
 #UNSTABLE[603]
