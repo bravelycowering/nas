@@ -390,10 +390,15 @@ quit
 #onClickBlock[55]
 #onClickBlock[760]
 #onClickBlock[761]
-#onClickBlock[749]
 	setrandrange l_chance 1 100
 	if l_chance|=|1 localcs pos {click.coords} knocking again:choose(1)
 	else localcs pos {click.coords} knocking
+	setadd statistics.interact.door. 1
+quit
+
+#onClickBlock[749]
+	setrandlist l_sound locked:choose(4)|locked:choose(6)
+	localcs pos {click.coords} {l_sound}
 	setadd statistics.interact.door. 1
 quit
 
