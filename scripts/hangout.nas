@@ -577,5 +577,14 @@ quit
 
 #buyitem
 	set inshop
-	msg {runArg1} {runArg2}
+	if coins.|<|runArg2 jump #cantbuy|{runArg1}|{runArg2}
+	cs me buy:choose(2)
+	cs me coin:choose(4):pitch(0.78)
+	cs me item bag pickup
+	setsub coins. {runArg2}
+	call #Item:give|{runArg1}
+quit
+
+#cantbuy
+	msg &cYou do not have enough imaginary coins to buy that!
 quit
