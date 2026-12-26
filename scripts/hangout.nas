@@ -198,6 +198,7 @@ quit
 		if l_msg|=|"" jump #dialogue.loop.break
 		if l_msg|has|"#" call {l_msg}
 		if l_msg|has|"#" jump #dialogue.loop.domsg.end
+			setrandlist l_msg {l_msg}
 			msg {l_msg}
 			delay msgDelay
 		#dialogue.loop.domsg.end
