@@ -549,7 +549,7 @@ quit
 		if l_has set l_text {l_text} &aAlready Bought
 		else set l_text {l_text} &f{l_item1[1]}&6c
 		msg &f> {l_text}
-		replysilent 1|{l_text}|#buyitem|{l_item1[0]}|{l_item1[1]}
+		ifnot l_has replysilent 1|{l_text}|#buyitem|{l_item1[0]}|{l_item1[1]}
 	#shop.enditems
 	msg |----------------------------------------------|
 	msg &e(Say a number to purchase an item.)
