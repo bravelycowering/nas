@@ -571,7 +571,7 @@ quit
 		call #shop.additem|3
 	#shop.enditems
 	msg |----------------------------------------------|
-	msg &e(Say a number to purchase an item.)
+	// msg &e(Say a number to purchase an item.)
 	#shop.busyloop
 		delay 100
 		if actionCount|>|50000 resetactioncount
@@ -584,8 +584,8 @@ quit
 	set l_text {Item:definitions[{l_id}].cname}&7 •
 	if l_has set l_text {l_text} &aAlready Bought
 	else set l_text {l_text} &f{l_cost}&6c
-	if l_has msg &8[-] {l_text}
-	else msg &f[{l_num}] {l_text}
+	if l_has msg &a[┬] {l_text}
+	else msg &7[{l_num}] {l_text}
 	ifnot l_has replysilent 1|{l_text}|#buyitem|{l_id}|{l_cost}
 quit
 
