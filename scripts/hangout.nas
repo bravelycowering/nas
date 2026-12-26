@@ -138,6 +138,16 @@ include os/bravelycowering+lib
 	else set manager false
 	if manager msg &aYou've been detected as the owner of this OS map!
 	reach 5
+	coordchangedevent sync register #onCoordChanged
+quit
+
+#onCoordChanged
+	if inshop|=|"" jump #inshop.end
+	if inshop|>|epochMS jump #inshop.end
+		replysilent clear
+		msg &e(Shop exited.)
+		set inshop
+	#inshop.end
 quit
 
 #Item:onItemsUpdate
@@ -156,33 +166,38 @@ quit
 quit
 
 #dialogue
+	set l_blockname {runArg1}
+	set l_instance {runArg2}
 	effect white {MBCoords} 0 0 0
 	placeblock 0 127 0 127
-	placeblock {runArg1} 127 0 127
+	placeblock {l_blockname} 127 0 127
 	setblockid l_did 127 0 127
 	if l_did|=|0 quit
 	set l_idx -1
 	#dialogue.findloop
 		setadd l_idx 1
 		setblockid l_id {l_idx} 0 0
-		if l_idx|>=|LevelX error no dialogue found for "{runArg1}"
+		if l_idx|>=|LevelX error no dialogue found for "{l_blockname}"
 		if l_id|=|l_did jump #dialogue.findloop.end
 	jump #dialogue.findloop
 	#dialogue.findloop.end
 	tempblock 0 {MBCoords}
-	setadd Dialogue[{l_did}].index[{runArg2}] 1
-	setblockmessage l_msg {l_idx} 0 {Dialogue[{l_did}].index[{runArg2}]}
-	setblockid l_id {l_idx} 0 {Dialogue[{l_did}].index[{runArg2}]}
+	setadd Dialogue[{l_did}].index[{l_instance}] 1
+	setblockmessage l_msg {l_idx} 0 {Dialogue[{l_did}].index[{l_instance}]}
+	setblockid l_id {l_idx} 0 {Dialogue[{l_did}].index[{l_instance}]}
 	if l_id|=|0 set l_msg
-	if l_msg|=|"" setsub Dialogue[{l_did}].index[{runArg2}] 1
+	if l_msg|=|"" setsub Dialogue[{l_did}].index[{l_instance}] 1
 	set l_msgindex 0
 	#dialogue.loop
-		setblockid l_id {l_idx} {l_msgindex} {Dialogue[{l_did}].index[{runArg2}]}
-		setblockmessage l_msg {l_idx} {l_msgindex} {Dialogue[{l_did}].index[{runArg2}]}
+		setblockid l_id {l_idx} {l_msgindex} {Dialogue[{l_did}].index[{l_instance}]}
+		setblockmessage l_msg {l_idx} {l_msgindex} {Dialogue[{l_did}].index[{l_instance}]}
 		if l_id|=|0 set l_msg
 		if l_msg|=|"" jump #dialogue.loop.break
-		msg {l_msg}
-		delay msgDelay
+		if l_msg|has|"#" call {l_msg}
+		if l_msg|has|"#" jump #dialogue.loop.domsg.end
+			msg {l_msg}
+			delay msgDelay
+		#dialogue.loop.domsg.end
 		setadd l_msgindex 1
 	jump #dialogue.loop
 	#dialogue.loop.break
@@ -517,4 +532,33 @@ quit
 	setmul l_dy -1
 	setmul l_dz -1
 	effect {runArg1}precise {PlayerCoordsDecimal[0]} {PlayerCoordsDecimal[1]} {PlayerCoordsDecimal[2]} {l_dx} {l_dy} {l_dz} true
+quit
+
+#shop
+	set inshop {epochMS}
+	setadd inshop 1000
+	replysilent clear
+	set l_item1 {runArg1}
+	set l_item2 {runArg2}
+	set l_item3 {runArg3}
+	msg |---------------------SHOP---------------------|
+	if l_item1|=|"" jump #shop.enditems
+		setsplit l_item1 :
+		call #Item:sethas|l_has|{l_item1[0]}
+		set l_text {Item:definitions[{l_item1[0]}].cname}&7 •
+		if l_has set l_text {l_text} &aAlready Bought
+		else set l_text {l_text} &f{l_item1[1]}&6c
+		msg &f> {l_text}
+		replysilent 1|{l_text}|#buyitem|{l_item1[0]}|{l_item1[1]}
+	#shop.enditems
+	msg |----------------------------------------------|
+	msg &e(Say a number to purchase an item.)
+	#shop.busyloop
+		delay 100
+		if actionCount|>|50000 resetactioncount
+	ifnot inshop|=|"" jump #shop.busyloop
+quit
+
+#buyitem
+	msg {runArg1} {runArg2}
 quit
