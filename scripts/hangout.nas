@@ -390,6 +390,7 @@ quit
 #onClickBlock[55]
 #onClickBlock[760]
 #onClickBlock[761]
+#onClickBlock[749]
 	setrandrange l_chance 1 100
 	if l_chance|=|1 localcs pos {click.coords} knocking again:choose(1)
 	else localcs pos {click.coords} knocking
