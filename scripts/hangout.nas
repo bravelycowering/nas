@@ -603,3 +603,10 @@ quit
 #cantbuy
 	msg &cYou do not have enough imaginary coins to buy that!
 quit
+
+#pryoffboard
+	cs me wood strain:choose(4)wood box break:choose(2)
+	delay 1250
+	effect steam {MBCoords} 0 0 0
+	tempblock air 0 0 0
+quit
