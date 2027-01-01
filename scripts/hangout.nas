@@ -610,3 +610,7 @@ quit
 	effect steam {MBCoords} 0 0 0
 	tempblock air 0 0 0
 quit
+
+#mbcs
+	cs pos {MBCoords} {runArg1}
+quit
