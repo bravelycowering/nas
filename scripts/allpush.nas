@@ -272,7 +272,7 @@ quit
 	#onClick.nothing2skip
 	if click.button|=|"Middle" jump #onMiddleClick
 	if label #onClickHeld[{PlayerHeldBlock}] jump #onClickHeld[{PlayerHeldBlock}]
-	if label #onClickBlock[{clickedID}] jump #onClickBlock[{clickedID}]
+	if label #onClickBlock[{clickedID}] call #onClickBlock[{clickedID}]
 jump #on{click.button}Click
 
 // chests
