@@ -274,6 +274,7 @@ quit
 	if click.face|=|"AwayZ" setadd z 1
 	if click.face|=|"TowardsZ" setsub z 1
 	call #getblock|id|{x}|{y}|{z}
+	if id|=|0 cs pos {x} {y} {z} land wood basket stepleft:volume(2)
 	if id|=|0 call #setblock|46|{x}|{y}|{z}
 quit
 
