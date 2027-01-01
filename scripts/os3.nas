@@ -827,6 +827,10 @@ quit
 
 #rejoin
 	resetdata packages *
+	set l_hax {runArg1}
 	cmd maphack
 	cmd reload
-jump #onJoin
+	call #onJoin
+	if l_hax call #hax
+	resetdata packages l_hax
+quit
