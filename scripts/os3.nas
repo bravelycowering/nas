@@ -824,3 +824,8 @@ quit
 	tempblock 763 263 73 232
 	cs pos 263 73 232 blink1:pitch(3)
 quit
+
+#rejoin
+	resetdata packages *
+	cmd reload
+jump #onJoin
