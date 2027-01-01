@@ -827,5 +827,6 @@ quit
 
 #rejoin
 	resetdata packages *
+	cmd maphack
 	cmd reload
 jump #onJoin
