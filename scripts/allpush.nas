@@ -96,6 +96,7 @@ include os/bravelycowering+lib
 	set MOVESOUNDS[605] solidmetal stepleft:volume(2)|solidmetal stepright:volume(2)
 	set MOVESOUNDS[606] solidmetal stepleft:volume(2)|solidmetal stepright:volume(2)
 	set MOVESOUNDS[607] solidmetal stepleft:volume(2)|solidmetal stepright:volume(2)
+	set MOVESOUNDS.GENERIC t tile stepleft:volume(2)|t tile stepright:volume(2)
 	// set statistics
 	if statistics.moved.barrel.|=|"" set statistics.moved.barrel. 0
 	if statistics.moved.drum.|=|"" set statistics.moved.drum. 0
@@ -450,6 +451,7 @@ quit
 	set moveby {{runArg1}[{face}]}
 	setblockid myID {click.coords}
 	set potentialTransform {TRANSFORM[{myID}][{face}]}
+	ifnot MOVESOUNDS[{myID}] set MOVESOUNDS[{myID}] {MOVESOUNDS.GENERIC}
 	setrandlist l_sound {MOVESOUNDS[{myID}]}
 	cs pos {click.coords} {l_sound}
 	ifnot potentialTransform|=|"" set myID {potentialTransform}
