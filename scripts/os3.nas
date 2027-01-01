@@ -29,7 +29,7 @@ jump #Pipes:messageblock
 	delay 7000
 	cpemsg bigannounce &cm&oa&6p &kn&eo&at &bd&ro&9n&ie &]y&de&pt
 	delay 5000
-	cmd tp 217 69 202 180 0
+	cmd tp 205 69 210 270 0
 	gui barsize 0
 	gui hotbar true
 	gui hand true
@@ -677,6 +677,7 @@ quit
 	set uselessmsg2 You look inside, it's empty.
 	set uselessmsg3 Looking inside, you discover a distinct lack of anything useful.
 	set uselessmsg4 You found &u$1&7! You put it safely in your pockets.
+	reach 5
 quit
 
 #whatIsMyFun
