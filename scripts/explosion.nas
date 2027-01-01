@@ -282,6 +282,9 @@ quit
 	set l_x {runArg1}
 	set l_y {runArg2}
 	set l_z {runArg3}
+	// sounds
+	cs pos {l_x} {l_y} {l_z} weapongrapplinghook reelstop
+	cs me weapongrapplinghook shoot:pitch(2)
 	// find the distance between the middle of the tnt block and the middle of the player on all axes
 	set PCD {PlayerCoordsDecimal}
 	setsplit PCD " "
