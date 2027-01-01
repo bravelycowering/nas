@@ -108,7 +108,7 @@ include os/bravelycowering+lib
 	if statistics.interact.flowers.|=|"" set statistics.interact.flowers. 0
 	// set help texts
 	set HELP.ICON &r(&fi&r)&7
-	set HELP.GENERIC.MOVE This type of block is movable. Right click to push, left click to pull.
+	set HELP.GENERIC.MOVE This type of block is movable. Left click to push, right click to pull.
 	set HELP.BLOCK[141] {HELP.GENERIC.MOVE}
 	set HELP.BLOCK[142] {HELP.GENERIC.MOVE}
 	set HELP.BLOCK[143] {HELP.GENERIC.MOVE}
@@ -431,11 +431,11 @@ quit
 quit
 
 #onLeftClick
-	if label #MOVABLE[{clickedID}] jump #onMoveClick|PULL
+	if label #MOVABLE[{clickedID}] jump #onMoveClick|PUSH
 quit
 
 #onRightClick
-	if label #MOVABLE[{clickedID}] jump #onMoveClick|PUSH
+	if label #MOVABLE[{clickedID}] jump #onMoveClick|PULL
 quit
 
 #onMoveClick
